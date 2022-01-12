@@ -1,7 +1,12 @@
 
-# DMP Assistant Wiki
+> **IMPORTANT** our wiki is under continous updates to prepare for the 3.0 release. Please refer to <a href="https://github.com/DMPRoadmap/roadmap">DMP Roadmap</a> wiki for now. If you need any support, please message us via support@portagenetwork.ca. Our update will be finished by the end of Janurary 24, 2022.
 
-The <a href="https://assistant.portagenetwork.ca">DMP Assistant</a> is a national, online, bilingual data management planning tool developed by the <a href="https://portagenetwork.ca/">Portage Network</a> in collaboration with host institution <a href="https://www.library.ualberta.ca/">University of Alberta</a> to assist researchers in preparing <a href="https://www.library.ualberta.ca/">data management plans (DMPs)</a>. This tool is freely available to all researchers, and develops a DMP through a series of key data management questions, supported by best-practice guidance and examples. 
+---
+<br/>
+
+# Welcome to DMP Assistant Wiki
+
+Developed by **the Digital Research Alliance of Canada (the Alliance)** in collaboration with host institution University of Alberta, DMP Assistant repo is a **fork** of the current state of the main <a href="https://github.com/portagenetwork/roadmap">DMP Roadmap codebase</a>, which is management and developed jointly provided by the Digital Curation Centre (DCC) and the University of California Curation Center (UC3).
 
 ## Releases
 
@@ -11,8 +16,8 @@ The <a href="https://assistant.portagenetwork.ca">DMP Assistant</a> is a nationa
 
 ## Get Involved
 
-## Support from DMP Roadmap
+## Support from DMP Assistant
 
-The DMP Assistant was adapted from the <a href="https://dcc.ac.uk/">Digital Curation Centre (DCC)</a>’s <a href="https://dmponline.dcc.ac.uk/">DMPonline</a> tool, and uses the <a href="https://github.com/DMPRoadmap/roadmap">DMP Roadmap</a> codebase developed by DCC and <a href="https://assistant.portagenetwork.ca/%20https://cdlib.org/services/uc3/">the University of California Curation Center (UC3)</a>. 
+The DMP Assistant was adapted from the <a href="https://dcc.ac.uk/">Digital Curation Centre (DCC)</a>’s <a href="https://dmponline.dcc.ac.uk/">DMPonline</a> tool, and uses the <a href="https://github.com/portagenetwork/roadmap">DMP Assistant</a> codebase developed by DCC and <a href="https://assistant.portagenetwork.ca/%20https://cdlib.org/services/uc3/">the University of California Curation Center (UC3)</a>. 
 
-Refer to <a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap Wiki</a> for more inforamtion.
+Refer to <a href="https://github.com/portagenetwork/roadmap/wiki">DMP Assistant Wiki</a> for more inforamtion.
