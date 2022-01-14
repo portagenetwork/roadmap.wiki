@@ -1,6 +1,7 @@
 ## GitHub Branching Overview
 
 
+
 ## Releases
 The DMP Roadmap team operates in a semi-agile manner and participates in a bi-weekly sprint cycle when possible. You can always see what we're working on in our current sprint by following our [current sprint project](https://github.com/portagenetwork/roadmap/projects/3). The team finalizes the work at the end of the sprint and merges it into the _**master**_ branch. 
 

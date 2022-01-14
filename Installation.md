@@ -2,9 +2,9 @@
 
 ## Docker Installation (Recommended)
 
-> We provide **Docker** image to simplify your development of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better deployment experience.
+> We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker image</a> to simplify your development of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better deployment experience.
 
-1) To start, simply pulling the lastest docker image by running `docker pull lagoan/dmp_roadmap` in your terminal.
+1) To start, simply pulling the **latest** docker image by running `docker pull ualbertalib/dmp_roadmap` in your terminal.
 
 2) Then run `docker-compose run --rm web /bin/bash`. DMP Assistant will be available on http://localhost:3000.
 
@@ -40,41 +40,46 @@ You may also find the following resources useful:
 ### Installation
 
 1) Create your database 
-  * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
+    * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
+    * Create a database called **roadmap**
+    * Create a user called **roadmap_user** using a temporary password **roadmap_password**
+    * Give the privilage for **roadmap** and **test_db** databases to this user
 
 2) Fork the repository and then clone it onto your server
     ```bash
     git clone https://github.com/portagenetwork/roadmap.git
-
     cd roadmap
     ```
 
-3) Run `bundle install` to install required Gem
-
-
-3) Make copies of the YAML configuration files and copy the gem initializer files
+3) Make copies of the YAML configuration files and copy the gem initializer files:
     ```bash
     bin/setup
     ```
+    You will see dependencies being installed, sample files being created and corresponding databases being created. Lastly, the Rails server is restarted:
 
-4) To create environment variables one would need to generate credentials and that will be added to `config/credentials.yml.enc`. To do so, you should use the following command to create and open `credentials.yml.enc`:
+    ![Restart Server](bin_setup.png "Finish bin/setup")
+
+4) We are using **encrypted secrets** instead of encrypted credentials to handle sensitive information. 
+    - To add your secrets, run following in your terminal:
     ```bash
-    EDITOR=[my_fab_editor] rails credentials:edit
-    ``` 
-This command will open an editor of your choice. You will need to copy the text bellow with your correct info and save. The new file will appear under `config/`:
-```bash
-    # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
-     secret_key_base: "replace_with_your_secret_key"
-    # used in config/initializers/devise.rb
-     devise_pepper: "replace_with_your_pepper"
-    #used in config/initializers/dragonfly.rb
-     dragonfly_secret: "replace_with_your_dregaonfly_secret"
-    # used in recaptcha.rb
-    recaptcha:
-     site_key: 'replace_this_with_your_public_key'
-     secret_key: 'replace_this_with_your_private_key'
+    # Example: EDITOR="code --wait" bin/rails secrets:edit
+    EDITOR="Your_Favorite_Editor --wait" bin/rails secrets:edit
+    ```
+    - Your text editor will open an unencrypted version of your secrets. You will need to copy the text bellow with your correct info and save:
+    ```bash
+        # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
+        secret_key_base: "replace_with_your_secret_key"
+        # used in config/initializers/devise.rb
+        devise_pepper: "replace_with_your_pepper"
+        #used in config/initializers/dragonfly.rb
+        dragonfly_secret: "replace_with_your_dregaonfly_secret"
+        # used in recaptcha.rb
+        recaptcha:
+        site_key: 'replace_this_with_your_public_key'
+        secret_key: 'replace_this_with_your_private_key'
+    ```
 
-```
+> Following sections are under construction
 
 * Run bundler and load the latest DB schema
     ```bash
