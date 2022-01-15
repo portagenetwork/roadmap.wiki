@@ -1,8 +1,7 @@
 # Table of Contents
 * [Home](https://github.com/portagenetwork/roadmap/wiki)
 * [Releases](https://github.com/portagenetwork/roadmap/releases/)
-* [Get involved](https://github.com/portagenetwork/roadmap/wiki/Get-involved)
-* [Translations](https://github.com/portagenetwork/roadmap/wiki/Translations)
+* [Development Roadmap](https://github.com/portagenetwork/roadmap/wiki/Development-Roadmap)
 * [Developer Guide](https://github.com/portagenetwork/roadmap/wiki/Developer-guide)
     * [Installation](https://github.com/portagenetwork/roadmap/wiki/Installation)
     * [Branding - TBD](https://github.com/portagenetwork/roadmap/wiki)

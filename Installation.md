@@ -2,11 +2,21 @@
 
 ## Docker Installation (Recommended)
 
-> We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker image</a> to simplify your development of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better deployment experience.
+We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better development experience.
 
-1) To start, simply pulling the **latest** docker image by running `docker pull ualbertalib/dmp_roadmap` in your terminal.
+1) Get the latest version of DMP Assistant from **integration** branch:
 
-2) Then run `docker-compose run --rm web /bin/bash`. DMP Assistant will be available on http://localhost:3000.
+    ```bash
+    # git init  [for an empty folder]
+    git remote add upstream https://github.com/portagenetwork/roadmap.git
+    git fetch
+    git checkout integration
+    git pull upstream integration
+    git push origin integration
+    git checkout -b [my-branch]
+    ```
+
+2) Run `docker-compose run` command in terminal. DMP Assistant will be available on http://localhost:3000.
 
 3) You can get a Rails console within the docker environment with `docker-compose run web bundle exec rails c`.
 
@@ -18,7 +28,7 @@ DMP Assistant is a **Ruby on Rails** application that requires the following:
 * **Ruby** `~2.6.x`
 * **Rails** `~5`
 * **Bundler** `~2.2.x`
-* **MySQL** `>=8`
+* **MySQL** `>=5`
 * **PostgreSQL** `>=9.2`
 * **Yarn** `~1.22.x`
 * **Node.js** `~12.x` for management of assets
