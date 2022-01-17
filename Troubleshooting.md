@@ -7,7 +7,11 @@ The following are a series of common issues people have encountered. Please let 
 
 **Post Installation**
 
+1. [The page isn’t redirecting properly Error](#1-the-page-isnt-redirecting-properly-error)
+
 ---
+
+## Installation
 
 ### 1. pg Installation Error
 
@@ -15,9 +19,17 @@ If you find `pg` gem cannot be installed after running `bin/setup` or `bundle in
 
 For example, in Ubuntu 20, you need to run `sudo apt-get install postgresql libpq-dev` first. 
 
-### 2. 
+### 2. Cannot Edit Secret
 
 Running `EDITOR="Your_Favorite_Editor --wait" bin/rails secrets:edit` could just resulting in some message in terminal without opening your favorite editor.
 
 This could happens if you don't set up your editor correctly on your machine. Try `Your_Favorite_Editor` such as `code` in terminal to verify your editor could be open smoothly.
+
+## Post Installation
+
+### 1. The page isn’t redirecting properly Error
+
+After you finish the installation process and open the `localhost:3000` for the first time, you might see a `The page isn’t redirecting properly Error` error message in your browser. This could be a reminder that your `DRAGONFLY_SECRET` environment variable is not set properly.
+
+Check your `.env` file for the `DRAGONFLY_SECRET` variable. After assigning the correct value, restart your server to solve this problem.
 

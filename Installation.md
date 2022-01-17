@@ -1,6 +1,7 @@
-*This section is under editing*
 
 ## Docker Installation (Recommended)
+
+> This section is under editing
 
 We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better development experience.
 
@@ -51,9 +52,8 @@ You may also find the following resources useful:
 
 1) Create your database 
     * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
-    * Create a database called **roadmap**
-    * Create a user called **roadmap_user** using a temporary password **roadmap_password**
-    * Give the privilage for **roadmap** and **test_db** databases to this user
+    * Create a new user called **roadmap_user** using a temporary password **roadmap_password**
+    * Give the privilege for **roadmap** and **test_db** databases to this user (these databases will be created in step3) 
 
 2) Fork the repository and then clone it onto your server
     ```bash
@@ -63,95 +63,50 @@ You may also find the following resources useful:
 
 3) Make copies of the YAML configuration files and copy the gem initializer files:
     ```bash
+    # You will need clean and empty database for this setup
+    # BACKUP your old database first if you need
+
     bin/setup
     ```
     You will see dependencies being installed, sample files being created and corresponding databases being created. Lastly, the Rails server is restarted:
 
     ![Restart Server](bin_setup.png "Finish bin/setup")
 
-4) We are using **encrypted secrets** instead of encrypted credentials to handle sensitive information. 
-    - To add your secrets, run following in your terminal:
-    ```bash
-    # Example: EDITOR="code --wait" bin/rails secrets:edit
-    EDITOR="Your_Favorite_Editor --wait" bin/rails secrets:edit
-    ```
-    - Your text editor will open an unencrypted version of your secrets. You will need to copy the text bellow with your correct info and save:
-    ```bash
-        # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
-        secret_key_base: "replace_with_your_secret_key"
-        # used in config/initializers/devise.rb
-        devise_pepper: "replace_with_your_pepper"
-        #used in config/initializers/dragonfly.rb
-        dragonfly_secret: "replace_with_your_dregaonfly_secret"
-        # used in recaptcha.rb
-        recaptcha:
-        site_key: 'replace_this_with_your_public_key'
-        secret_key: 'replace_this_with_your_private_key'
-    ```
+4) We are using **secrets** instead of encrypted credentials to handle sensitive information now. Check `.env` file for the environment variables you need to set up externally and locally. Refer the `config/secret.yml` file defines the environments that variables apply for.
 
-> Following sections are under construction
-
-* Run bundler and load the latest DB schema
-    ```bash
-    gem install bundler  # (if bundler is not yet installed)
-
-    bundle install
-
-    rake db:schema:load
-
-    rake db:seed  # (Unless you are migrating data from an old DMPonline system)
-    ```
-    _If you are migrating from a legacy DMPonline system follow [this guide instead](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-DMPonline_v4)._
-
-* Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). To install node dependencies, run the Webpacker rake task:
+6) Make sure you have **npm** (node package manager) installed, Then install the node dependencies by running the Webpacker rake task:
     ``` bash
-    rake yarn_install
+    rake yarn:install
     ```
 
-* Once webpack is running, open a second window/tab and start the application
+7) Once webpack is running, open a second window/tab and start the application
     ```bash
     rails server
     ```
 
-* Verify that the site is running properly by going to http://localhost:3000 .
+8) Verify that the site is running properly by going to http://localhost:3000
 
-* Login as the default administrator: '`super_admin@example.com`' - '`password123`'.
+### Important environment variables
 
-## Important environment variables
+You can find the `.env` file at the root of the project folder. Change following environmental variables based on your need:
 
-We are currently using secrets to handle sensitive information instead of the encrypted credentials.
-
-| Name | Description | Required |
+| Name | Description | Default Location |
 | ---- | ----------- | -------- |
-| `ADRL_BINARY_ROOT` | Directory root for local ingest files (defaults to `/opt/ingest` | No |
-| `ADRL_DERIVATIVES` | Directory for ADRL to store IIIF derivatives (defaults to `#{Rails.root}/tmp/derivatives`) | No |
-| `ADRL_EMAIL` | Email address used as sender for form emails | No |
-| `ADRL_MINTER_STATE` | Path to minter statefile (defaults to `#{Rails.root}/tmp/minter-state` | No |
-| `ADRL_RIIIF_CACHE` | Directory where RIIIF stores temporary files during derivative creation (defaults to `#{Rails.root}/tmp/network_files`) | No |
-| `ADRL_UPLOADS` | Directory where ADRL stores temporary files during upload to Fedora (defaults to `#{Rails.root}/tmp/uploads`) | No |
-| `BRANCH_NAME` | Branch name or revision for Capistrano to deploy (defaults to `master`) | No |
-| `DATABASE_ADAPTER`| The Rails database adapter to use (defaults to `postgresql`) | Noy |
-| `EXPLAIN_PARTIALS` | Debugging variable; when true, prints view information in rendered source | No |
-| `FEDORA_BASE` | The base path for Fedora data. | No |
-| `FEDORA_PORT` | The port number for the Fedora server (defaults to `8984`) | No |
-| `FEDORA_HOST` | The hostname for the Fedora server (defaults to `localhost`) | No |
-| `FFMPEG_PATH` | Path to ffmpeg binary (defaults to `ffmpeg`) | No |
-| `POSTGRES_DB` | The name of database to use for Rails (defaults to `alexandria`) | No |
-| `POSTGRES_HOST` | The hostname for the postgresql server | Yes |
-| `POSTGRES_PASSWORD` | The database password | Yes |
-| `POSTGRES_PORT` | The port number for the postgresql server | Yes |
-| `POSTGRES_USER` | The database user | Yes |
-| `RAILS_DB_POOL_SIZE` | The number of connections to use in the Rails database pool | No |
-| `RAILS_DB_TIMEOUT` | Timeout threshold for database connections | No |
-| `RAILS_QUEUE` | How Rails should queue background jobs (e.g., `inline`, `async`, `resque`; defaults to Resque) | No |
-| `RAILS_SERVE_STATIC_FILES` | Whether the Rails server should handle requests to `public` (should be true when not behind a reverse proxy) | No |
-| `REDIS_HOST` | The hostname for the redis server (defaults to `localhost`) | No |
-| `REDIS_PORT` | The port number for the redis server (defaults to `6379`) | No |
-| `SECRET_KEY_BASE` | Secret key base for the application | Yes |
-| `SERVER` | Server targeted by Capistrano deployment | Yes, during deploy |
-| `SOLR_CORE` | The name of the solr core to use (defaults to `alexandria`) | No |
-| `SOLR_HOST` | The hostname for the solr server (defaults to `localhost`) | No |
-| `SOLR_PORT` | The port number for the solr server (defaults to `6379`) | No |
+| `SECRET_KEY` |  | `.env` |
+| `SECRET_KEY_BASE` |  | `.env` |
+| `DEVISE_SECRET_KEY`| | `.env` |
+| `DEVISE_PEPPER`| | local |
+| `RAILS_ENV`| default=`development` | `.env` |
+| `MYSQL_DATABASE`| default=`roadmap`| `.env` |
+| `MYSQL_USER`| default = `roadmap_user`| `.env` |
+| `MYSQL_PASSWORD`| default=`roadmap_password`| `.env` |
+| `MYSQL_ROOT_PASSWORD`| default=`secret_password`| `.env` |
+|`DRAGONFLY_AWS`|
+|`DRAGONFLY_SECRET`|
+| `TRANSLATION_IO_API_KEY`| | `.env` |
+| `WICKED_PDF_PATH` | |`.env` |
+| `RECAPTCHA_SECRET_KEY` |
+| `RECAPTCHA_SITE_KEY` |
 
 ## Post Installation
 You should perform the following tasks prior to deploying the system on a server that is accessible to the web:
@@ -163,6 +118,5 @@ You should perform the following tasks prior to deploying the system on a server
 * Make sure you have created credentials file for your `config/credentials.yml.enc` file (see instructions above).
 
 * Update the site's [Branding](https://github.com/DMPRoadmap/roadmap/wiki/branding).
-
 
 * Designate/create a default template. If a user creates a plan and specifies no research organization and no funder (or a combination that results in no published templates) then their plan is created using a default template. You must define your default template in the DB by setting `templates.is_default` equal to true.

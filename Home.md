@@ -13,12 +13,6 @@ This wiki is the main source of documentation for developers and administrators 
 
 Use the sidebar to look for the resource you need. If you have any suggestion, <a href="mailto:support@portagenetwork.ca">email us</a> and we are looking forward to talking to you! 
 
-## DMP Roadmap Wiki
-
-<a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap Wiki</a> includes useful information to install and use DMP Roadmap, which is management and developed jointly provided by the Digital Curation Centre (DCC) and the University of California Curation Center (UC3). 
-
-DMP Roadmap Wiki a great resource to refer to for anyone looking to learn more about the codebase of the DMP Assistant. Our team is also constantly communicate with DCC and UC3 to improve DMP Assistant and build a global open science ecosystem for DMPs.
-
 ## Connect with Us
 
 1) Any question about DMP Assistant can be emailed to support@portagenetwork.ca. A team member will follow-up with you soon.
@@ -26,3 +20,29 @@ DMP Roadmap Wiki a great resource to refer to for anyone looking to learn more a
 2) Announcements about the DMP Assistant are constantly posted at the <a href="https://alliancecan.ca/">Alliance</a> website.
 
 3) **We welcome you to contribute to the DMP Assistant codebase!** Get started by reading the <a href="https://github.com/portagenetwork/roadmap/blob/integration/.github/CONTRIBUTING.md">Contribution Guide</a>.
+
+## DMP Roadmap Wiki
+
+<a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap Wiki</a> includes useful information to install and use DMP Roadmap, which is management and developed jointly provided by the Digital Curation Centre (DCC) and the University of California Curation Center (UC3). 
+
+**DMP Roadmap Wiki a great resource to refer to for anyone looking to learn more about the codebase of the DMP Assistant**. Our team is also constantly communicate with DCC and UC3 to improve DMP Assistant and build a global open science ecosystem for DMPs.
+
+### Table of Contents
+
+* [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
+* [Docker/Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
+* [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
+* [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
+* [Administration](Administration)
+* [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
+* Concepts
+  * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
+  * [DB Schema](https://github.com/DMPRoadmap/roadmap/wiki/DB-Schema)
+  * [Templates and Customizations](https://github.com/DMPRoadmap/roadmap/wiki/Template-Versioning-and-Customisation)
+  * [Polymorphic Associations](https://github.com/DMPRoadmap/roadmap/wiki/Polymorphic-Associations)
+* [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/.github/CONTRIBUTING.md)
+  * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
+  * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
+* [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
+* [Migrating from DMPTool](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPTool)
+

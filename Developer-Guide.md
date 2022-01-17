@@ -19,5 +19,6 @@ Each release is represented by a git tag and the specific bug fixes and enhancem
 
 1. [Installation](#Installation) 
 2. [Troubleshooting](#Troubleshooting) 
+3. [Administration](#Administration) 
 
 
