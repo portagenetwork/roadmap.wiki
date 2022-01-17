@@ -29,7 +29,7 @@ This could happens if you don't set up your editor correctly on your machine. Tr
 
 ### 1. The page isn’t redirecting properly Error
 
-After you finish the installation process and open the `localhost:3000` for the first time, you might see a `The page isn’t redirecting properly Error` error message in your browser. This could be a reminder that your `DRAGONFLY_SECRET` environment variable is not set properly.
+After you finish the installation process and open the `localhost:3000` for the first time, you might see a `The page isn’t redirecting properly Error` error message in your browser. This could be a reminder that your `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` environment variables is not set properly.
 
-Check your `.env` file for the `DRAGONFLY_SECRET` variable. After assigning the correct value, restart your server to solve this problem.
+Check your `.env` file for the `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` variables. After assigning the correct value, restart your server to solve this problem.
 

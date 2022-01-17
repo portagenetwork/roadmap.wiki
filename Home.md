@@ -1,5 +1,5 @@
 
-> **IMPORTANT:** our wiki is under continuous updates to prepare for the 3.0 release. Please refer to <a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap</a> wiki for now. If you need any support, please message us via support@portagenetwork.ca. Our update will be finished by the end of January 24, 2022.
+> **IMPORTANT:** our wiki is under continuous updates to prepare for the 3.0 release. Please refer to <a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap</a> wiki for now. If you need any support, please message us via support@portagenetwork.ca. Our update will be finished by the end of January 21 2022.
 
 ---
 
