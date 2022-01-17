@@ -111,7 +111,7 @@ You may also find the following resources useful:
 
 9) You should log in successful and see your dashboard:
 
-    ![Finish Installation](finish_installation.png "Finish Installation")
+    ![Finish Installation](Finish_Installation.png "Finish Installation")
 
     Congratulations for finishing your installation! Now start your journey with DMP Assistant!
 
