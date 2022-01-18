@@ -3,15 +3,15 @@
 
 ---
 
-# Welcome to the DMP Assistant Wiki
+# Welcome to the DMP Assistant Wiki!
 
 [![GitHub release](https://img.shields.io/github/v/release/portagenetwork/roadmap.svg)](https://GitHub.com/portagenetwork/roadmap/releases/)
 
 Developed by **the Digital Research Alliance of Canada (the Alliance)** in collaboration with host institution University of Alberta, **DMP Assistant** repo is a **fork** of the current state of the main <a href="https://github.com/portagenetwork/roadmap">DMP Roadmap codebase</a>.
 
-This wiki is the main source of documentation for developers and administrators working with (or contributing to) the DMP Assistant project. 
+This wiki is the main source of documentation for developers and administrators working with (or contributing to) the DMP Assistant project. Use the sidebar to look for the resource you need. Some will direct you to DMP Roadmap wiki, where you can apply the same techniques to DMP Assistant. 
 
-Use the sidebar to look for the resource you need. If you have any suggestion, <a href="mailto:support@portagenetwork.ca">email us</a> and we are looking forward to talking to you! 
+If you have any suggestion, <a href="mailto:support@portagenetwork.ca">email us</a> and we are looking forward to talking to you! 
 
 ## Connect with Us
 
@@ -25,11 +25,11 @@ Use the sidebar to look for the resource you need. If you have any suggestion, <
 
 <a href="https://github.com/DMPRoadmap/roadmap/wiki">DMP Roadmap Wiki</a> includes useful information to install and use DMP Roadmap, which is management and developed jointly provided by the Digital Curation Centre (DCC) and the University of California Curation Center (UC3). 
 
-
 #### DMP Roadmap Wiki
 
-Our team is constantly communicate with DCC and UC3 to improve DMP Assistant and build a global open science ecosystem for DMPs. **The DMP Roadmap Wiki developed by DCC and UC3 is a great resource to refer to for anyone looking to learn more about the codebase of the DMP Assistant:**
+Our team is constantly communicate with DCC and UC3 to improve DMP Assistant and build a global open science ecosystem for DMPs. The DMP Roadmap Wiki developed by DCC and UC3 is a great resource to refer to for anyone looking to learn more about the codebase of the DMP Assistant:
 
+* [About DMP Roadmap](https://github.com/DMPRoadmap/roadmap/wiki/About)
 * [DMP Roadmap Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
 * [DMP Roadmap Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
 * [DMP Roadmap Administration](Administration)

@@ -32,6 +32,7 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
 
 4) You can get a Rails console within the docker environment with `docker-compose run web bundle exec rails c`.
 
+
 ## Local Installation
 
 ### Prepare
