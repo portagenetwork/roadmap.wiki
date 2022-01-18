@@ -1,13 +1,14 @@
 # Table of Contents
 * [Home](https://github.com/portagenetwork/roadmap/wiki)
 * [Releases](https://github.com/portagenetwork/roadmap/releases/)
-* [Development Roadmap](https://github.com/portagenetwork/roadmap/wiki/Development-Roadmap)
+* [Development Roadmap - Under Construction](https://github.com/portagenetwork/roadmap/wiki/Development-Roadmap)
 * [Developer Guide](https://github.com/portagenetwork/roadmap/wiki/Developer-guide)
     * [Installation](https://github.com/portagenetwork/roadmap/wiki/Installation)
     * [Troubleshooting](https://github.com/portagenetwork/roadmap/wiki/Troubleshooting) 
-    * [Administration](https://github.com/portagenetwork/roadmap/wiki/Administration)
-    * [Branding - TBD](https://github.com/portagenetwork/roadmap/wiki)
+    * [Administration - Under Construction](https://github.com/portagenetwork/roadmap/wiki/Administration)
+
 * DMP Roadmap Wiki
+    * [DMP Roadmap - Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
     * [DMP Roadmap - Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
     * [DMP Roadmap - Google Analytics](https://github.com/DMPRoadmap/roadmap/wiki/Setting-up-Google-Analytics)
     * [DMP Roadmap - Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)

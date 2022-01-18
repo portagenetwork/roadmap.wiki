@@ -1,3 +1,6 @@
+
+> This section is under editing. Please refer to the DMP Roadmap Wiki for now
+
 ## Table of Contents
 
 - [Docker Installation (Recommended)](#docker-installation--recommended-)
@@ -7,9 +10,7 @@
   * [Important environment variables](#important-environment-variables)
 - [Post Installation](#post-installation)
 
-## Docker Installation (Recommended)
-
-> This section is under editing. Please refer to the Local Installation section for now
+## Using Docker to Set Up the Database
 
 We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better development experience.
 
@@ -27,11 +28,6 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
 
 2) Run `docker-compose -f docker-compose-development.yml up --build` command in terminal to set up **database volume**:
     ![Docker Setup Database](DB_Docker.png "Use Docker for Database Setup")
-
-3) DMP Assistant will be available on http://localhost:3000.
-
-4) You can get a Rails console within the docker environment with `docker-compose run web bundle exec rails c`.
-
 
 ## Local Installation
 
