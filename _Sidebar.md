@@ -6,7 +6,6 @@
     * [Installation](https://github.com/portagenetwork/roadmap/wiki/Installation)
     * [Troubleshooting](https://github.com/portagenetwork/roadmap/wiki/Troubleshooting) 
     * [Administration - Under Construction](https://github.com/portagenetwork/roadmap/wiki/Administration)
-
 * DMP Roadmap Wiki
     * [DMP Roadmap - Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
     * [DMP Roadmap - Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
