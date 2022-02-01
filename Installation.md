@@ -3,19 +3,18 @@
 
 ## Table of Contents
 
-- [Docker Installation (Recommended)](#docker-installation--recommended-)
+- [Docker Installation (Quick Start)](#docker-installation)
 - [Local Installation](#local-installation)
   * [Prepare](#prepare)
   * [Installation](#installation)
   * [Important environment variables](#important-environment-variables)
 - [Post Installation](#post-installation)
 
-## Using Docker to Set Up the Database
+## Docker Installation
 
 We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better development experience.
 
-1) Get the latest version of DMP Assistant from **integration** branch:
-
+1) Get the latest version of DMP Assistant from integration branch:
     ```bash
     # git init  [for an empty folder]
     git remote add upstream https://github.com/portagenetwork/roadmap.git
@@ -26,8 +25,9 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
     git checkout -b [my-branch]
     ```
 
-2) Run `docker-compose -f docker-compose-development.yml up --build` command in terminal to set up **database volume**:
-    ![Docker Setup Database](DB_Docker.png "Use Docker for Database Setup")
+2) Run `docker pull ualbertalib/dmp_roadmap` in terminal to pull the latest version of our docker image
+
+4) Run `docker run --name dmp_assistant .env ualbertalib/dmp_roadmap` in terminal to start a container called `dmp_assistant`. You can validate the result by going to `localhost:3000`.
 
 ## Local Installation
 
@@ -85,6 +85,7 @@ You may also find the following resources useful:
     - Refer the `config/secret.yml` file defines the deployment environments that variables apply for.
     - An example of **minimized** `.env` file could looks like:
     ![Sample Env File](Sample_Env.png "Sample Env File")
+    - A default `.env` file will come soon!
 
 6) Make sure you have **npm** (node package manager) installed, Then install the node dependencies by running the Webpacker rake task:
     ``` bash
