@@ -25,9 +25,9 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
     git checkout -b [my-branch]
     ```
 
-2) Refer the * [Important environment variables](#important-environment-variables) step tp set up your `.env` file
+2) Refer the [Important environment variables](#important-environment-variables) step tp set up your `.env` file
 
-4) Run `docker compose -f docker-compose-development.yml up -d` to run database services in background
+4) Run `docker-compose -f docker-compose-development.yml up -d` to run database services in background
 
 5) Run `rails server` to start the app. The result can be seen at `localhost:3000`
 
