@@ -25,9 +25,11 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
     git checkout -b [my-branch]
     ```
 
-2) Run `docker pull ualbertalib/dmp_roadmap` in terminal to pull the latest version of our docker image
+2) Refer the * [Important environment variables](#important-environment-variables) step tp set up your `.env` file
 
-4) Run `docker run --name dmp_assistant .env ualbertalib/dmp_roadmap` in terminal to start a container called `dmp_assistant`. You can validate the result by going to `localhost:3000`.
+4) Run `docker compose -f docker-compose-development.yml up -d` to run database services in background
+
+5) Run `rails server` to start the app. The result can be seen at `localhost:3000`
 
 ## Local Installation
 
