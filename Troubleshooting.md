@@ -9,6 +9,8 @@ The following are a series of common issues people have encountered. Please let 
 
 1. [The page isn’t redirecting properly Error](#1-the-page-isnt-redirecting-properly-error)
 
+2. [Cannot Interpret SASS file](#2-cannot-interpret-sass-file)
+3. [Webpacker can't find application.js](#3-webpacker-cant-find-application-js)
 ---
 
 ## Installation
@@ -33,3 +35,19 @@ After you finish the installation process and open the `localhost:3000` for the 
 
 Check your `.env` file for the `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` variables. After assigning the correct value, restart your server to solve this problem.
 
+### 2. Cannot Interpret SASS file
+
+If you see following after opening the `localhost:3000` for the first time:
+```bash
+import not found or unreadable: ../../../node_modules/bootstrap-sass/assets/stylesheets/_bootstrap.scss
+```
+You might use the wrong version of `node`. Check to make sure version of node is **12**, then run `npm install yarn` and `rake yarn:install` again.
+
+### 3. Webpacker can't find application.js
+
+If you see following after opening the `localhost:3000` for the first time:
+```bash
+Webpacker can't find application.jsin /home/pengyin/RoRWorkspace/roadmap/public/packs/manifest.json. Possible causes:
+....
+```
+You might use the wrong version of `node`. Check to make sure version of node is **12**, then run `npm install yarn` and `rake yarn:install` again.
