@@ -4,11 +4,8 @@
 ## Table of Contents
 
 - [Pre Installation](#pre-installation)
-- [Docker Installation (Quick Start)](#option1-docker-installation)
-- [Local Installation](#option2-local-installation)
-  * [Prepare](#prepare)
-  * [Installation](#installation)
-  * [Important environment variables](#important-environment-variables)
+- [Option1: Docker Installation](#option1-docker-installation)
+- [Option2: Local Installation](#option2-local-installation)
 - [Post Installation](#post-installation)
 
 ## Pre Installation
@@ -79,7 +76,19 @@ We are using **secrets** instead of encrypted credentials to handle sensitive in
 | `WICKED_PDF_PATH` | OPTIONAL. wkhtmltopdf needs to be installed for PDF generation/download. See https://wkhtmltopdf.org for download and setup process | `/usr/local/bin/wkhtmltopdf` |
 
 - An example of **minimized** `.env` file to get the DMP Assistant work could looks like:
-![Sample Env File](Sample_Env.png "Sample Env File")
+
+```yml
+
+MYSQL_DATABASE=roadmap
+MYSQL_PASSWORD=roadmap_password
+MYSQL_ROOT_PASSWORD=secret_password
+MYSQL_USER=roadmap_user
+RAILS_ENV=development
+RECAPTCHA_SECRET_KEY=change_me
+RECAPTCHA_SITE_KEY=change_me
+SECRET_KEY=change_me
+SECRET_KEY_BASE=change_me
+```
 
 ## Option1: Docker Installation
 
