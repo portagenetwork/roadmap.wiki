@@ -10,7 +10,7 @@
 
 ## Pre Installation
 
-1) Request
+### Request
 
 DMP Assistant is a **Ruby on Rails** application that requires the following: 
 * **Ruby** `~2.6.x`
@@ -35,26 +35,27 @@ You may also find the following resources useful:
 * The Getting Started Guide: http://guides.rubyonrails.org/getting_started.html
 * Ruby on Rails Tutorial Book: http://www.railstutorial.org/
 
-2) Fork Our Repository
+### Fork Our Repository
 
 Get the latest version of DMP Assistant from integration branch:
-    ```bash
-    # git init  [for an empty folder]
-    git remote add upstream https://github.com/portagenetwork/roadmap.git
-    git fetch
-    git checkout integration
-    git pull upstream integration
-    git push origin integration
-    git checkout -b [my-branch]
-    ```
 
-3) Database Preparation
+```bash
+# git init  [for an empty folder]
+git remote add upstream https://github.com/portagenetwork/roadmap.git
+git fetch
+git checkout integration
+git pull upstream integration
+git push origin integration
+git checkout -b [my-branch]
+```
+
+### Database Preparation
 
 * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
 * Create a new user called **roadmap_user** using a temporary password **roadmap_password**
 * Give the privilege for **roadmap** and **test_db** databases to this user
 
-4) Environmental Variable Configuration
+### Environmental Variable Configuration
 
 We are using **secrets** instead of encrypted credentials to handle sensitive information now. You can create a `.env` file at the root of the project folder, then change following environmental variables based on your need:
 
@@ -78,7 +79,6 @@ We are using **secrets** instead of encrypted credentials to handle sensitive in
 - An example of **minimized** `.env` file to get the DMP Assistant work could looks like:
 
 ```yml
-
 MYSQL_DATABASE=roadmap
 MYSQL_PASSWORD=roadmap_password
 MYSQL_ROOT_PASSWORD=secret_password
@@ -108,7 +108,11 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
     | org_admin@example.com | password123 |
     | org_user@example.com | password123 |
 
-![Log In](Log_In.png "Log In UI")
+> We will have a new sample database coming soon for you to use. Refer the home page for latest update
+
+5) You should log in successful and see your dashboard:
+
+![Finish Installation](Finish_Installation.png "Finish Installation")
 
 Congratulations for finishing your installation! Now start your journey with DMP Assistant!
 
@@ -139,16 +143,13 @@ You will see dependencies being installed, sample files being created and corres
     | org_admin@example.com | password123 |
     | org_user@example.com | password123 |
 
-![Log In](Log_In.png "Log In UI")
-
 > We will have a new sample database coming soon for you to use. Refer the home page for latest update
 
-9) You should log in successful and see your dashboard:
+5) You should log in successful and see your dashboard:
 
-    ![Finish Installation](Finish_Installation.png "Finish Installation")
+![Finish Installation](Finish_Installation.png "Finish Installation")
 
-    Congratulations for finishing your installation! Now start your journey with DMP Assistant!
-
+Congratulations for finishing your installation! Now start your journey with DMP Assistant!
 
 ## Post Installation
 
