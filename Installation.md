@@ -3,37 +3,17 @@
 
 ## Table of Contents
 
-- [Docker Installation (Quick Start)](#docker-installation)
-- [Local Installation](#local-installation)
+- [Pre Installation](#pre-installation)
+- [Docker Installation (Quick Start)](#option1-docker-installation)
+- [Local Installation](#option2-local-installation)
   * [Prepare](#prepare)
   * [Installation](#installation)
   * [Important environment variables](#important-environment-variables)
 - [Post Installation](#post-installation)
 
-## Docker Installation
+## Pre Installation
 
-We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you to use the most up-to-date Docker platform for a better development experience.
-
-1) Get the latest version of DMP Assistant from integration branch:
-    ```bash
-    # git init  [for an empty folder]
-    git remote add upstream https://github.com/portagenetwork/roadmap.git
-    git fetch
-    git checkout integration
-    git pull upstream integration
-    git push origin integration
-    git checkout -b [my-branch]
-    ```
-
-2) Refer the [Important environment variables](#important-environment-variables) step tp set up your `.env` file
-
-4) Run `docker-compose -f docker-compose-development.yml up -d` to run database services in background
-
-5) Run `rails server` to start the app. The result can be seen at `localhost:3000`
-
-## Local Installation
-
-### Prepare
+1) Request
 
 DMP Assistant is a **Ruby on Rails** application that requires the following: 
 * **Ruby** `~2.6.x`
@@ -44,11 +24,11 @@ DMP Assistant is a **Ruby on Rails** application that requires the following:
 * **Yarn** `~1.22.x`
 * **Node.js** `~12.x` for management of assets
 * **ImageMagick** used by the Dragonfly gem to manage logos
-* **Optional** : we suggestion you to use ruby AND/OR node package management application, such as <a href="https://rvm.io">rvm</a> and <a href="https://github.com/nvm-sh/nvm">nvm</a>, for a better development environment control
+* **Optional** : we suggest you to use ruby AND/OR node package management application, such as <a href="https://rvm.io">rvm</a> and <a href="https://github.com/nvm-sh/nvm">nvm</a>, for a better development environment control
 
 You can find more details on how to install Ruby on Rails applications are available from the Ruby on Rails site. 
 
-Refer the following documentations for installing the MySQL database server and creating your first user and database. Be sure to follow the instructions for your particular environment.
+Refer to the following documentation for installing the MySQL database server and creating your first user and database. Be sure to follow the instructions for your particular environment.
 * MySQL documentation:
   * Install: http://dev.mysql.com/downloads/mysql/
   * Create a user: http://dev.mysql.com/doc/refman/8.0/en/create-user.html
@@ -58,66 +38,28 @@ You may also find the following resources useful:
 * The Getting Started Guide: http://guides.rubyonrails.org/getting_started.html
 * Ruby on Rails Tutorial Book: http://www.railstutorial.org/
 
-### Installation
+2) Fork Our Repository
 
-1) Create your database 
-    * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
-    * Create a new user called **roadmap_user** using a temporary password **roadmap_password**
-    * Give the privilege for **roadmap** and **test_db** databases to this user (these databases will be created in step3 ) 
-
-2) Fork the repository and then clone it onto your server
+Get the latest version of DMP Assistant from integration branch:
     ```bash
-    git clone https://github.com/portagenetwork/roadmap.git
-    cd roadmap
+    # git init  [for an empty folder]
+    git remote add upstream https://github.com/portagenetwork/roadmap.git
+    git fetch
+    git checkout integration
+    git pull upstream integration
+    git push origin integration
+    git checkout -b [my-branch]
     ```
 
-3) Make copies of the YAML configuration files and copy the gem initializer files:
-    ```bash
-    # You will need clean and empty database for this setup
-    # BACKUP your old database first if you need
+3) Database Preparation
 
-    bin/setup
-    ```
-    You will see dependencies being installed, sample files being created and corresponding databases being created. Lastly, the Rails server is restarted:
+* For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
+* Create a new user called **roadmap_user** using a temporary password **roadmap_password**
+* Give the privilege for **roadmap** and **test_db** databases to this user
 
-    ![Restart Server](bin_setup.png "Finish bin/setup")
+4) Environmental Variable Configuration
 
-4) We are using **secrets** instead of encrypted credentials to handle sensitive information now. 
-    - Check `.env` file to change the environment variables you need to set up externally and locally. See [Important Environment Variables](#important-environment-variables) for explanations of variables.   
-    - Refer the `config/secret.yml` file defines the deployment environments that variables apply for.
-    - An example of **minimized** `.env` file could looks like:
-    ![Sample Env File](Sample_Env.png "Sample Env File")
-    - A default `.env` file will come soon!
-
-6) Make sure you have **npm** (node package manager) installed, Then install the node dependencies by running the Webpacker rake task:
-    ``` bash
-    rake yarn:install
-    ```
-
-7) Once webpack is running, open a second window/tab and start the application
-    ```bash
-    rails server
-    ```
-
-8) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
-    | Email | Password |
-    | ---- | ----------- |
-    | super_admin@example.com | password123 |
-    | funder_admin@example.com | password123 |
-    | org_admin@example.com | password123 |
-    | org_user@example.com | password123 |
-
-![Log In](Log_In.png "Log In UI")
-
-9) You should log in successful and see your dashboard:
-
-    ![Finish Installation](Finish_Installation.png "Finish Installation")
-
-    Congratulations for finishing your installation! Now start your journey with DMP Assistant!
-
-### Important environment variables
-
-You can find the `.env` file at the root of the project folder. Change following environmental variables based on your need:
+We are using **secrets** instead of encrypted credentials to handle sensitive information now. You can create a `.env` file at the root of the project folder, then change following environmental variables based on your need:
 
 | Name | Description | Default Value |
 | ---- | ----------- | -------- |
@@ -135,6 +77,69 @@ You can find the `.env` file at the root of the project folder. Change following
 | `DRAGONFLY_SECRET` | for store data | |
 | `TRANSLATION_IO_API_KEY`| OPTIONAL. Change this if you want to sync with translation.io. Contact support@portagenetwork.ca for detail  | |
 | `WICKED_PDF_PATH` | OPTIONAL. wkhtmltopdf needs to be installed for PDF generation/download. See https://wkhtmltopdf.org for download and setup process | `/usr/local/bin/wkhtmltopdf` |
+
+- An example of **minimized** `.env` file to get the DMP Assistant work could looks like:
+![Sample Env File](Sample_Env.png "Sample Env File")
+
+## Option1: Docker Installation
+
+We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you use the most up-to-date Docker platform for a better development experience.
+
+1) In the terminal, run `docker pull ualbertalib/dmp_roadmap:latest` to get latest version of our docker file
+
+2) In the terminal, navigate to the dmp assistant folder that you forked, then run `docker-compose -f docker-compose-development.yml up -d` to run database services in the background. If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre Installation](#pre-installation) step above.
+
+5) Run `rails server` to start the app.
+
+4) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
+    | Email | Password |
+    | ---- | ----------- |
+    | super_admin@example.com | password123 |
+    | funder_admin@example.com | password123 |
+    | org_admin@example.com | password123 |
+    | org_user@example.com | password123 |
+
+![Log In](Log_In.png "Log In UI")
+
+Congratulations for finishing your installation! Now start your journey with DMP Assistant!
+
+## Option2: Local Installation
+
+### Installation
+
+1) In the terminal, navigate to the dmp assistant folder that you forked, then run `bin/setup` to initialize the project (PLEASE BACKUP your old database first if you need first)
+
+You will see dependencies being installed, sample files being created and corresponding databases being created. Lastly, the Rails server is restarted:
+![Restart Server](bin_setup.png "Finish bin/setup")
+
+2) Make sure you have **npm** (node package manager) installed, Then install the node dependencies by running the Webpacker rake task:
+    ``` bash
+    rake yarn:install
+    ```
+
+3) Once webpack is running, open a second window/tab and start the application
+    ```bash
+    rails server
+    ```
+
+4) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
+    | Email | Password |
+    | ---- | ----------- |
+    | super_admin@example.com | password123 |
+    | funder_admin@example.com | password123 |
+    | org_admin@example.com | password123 |
+    | org_user@example.com | password123 |
+
+![Log In](Log_In.png "Log In UI")
+
+> We will have a new sample database coming soon for you to use. Refer the home page for latest update
+
+9) You should log in successful and see your dashboard:
+
+    ![Finish Installation](Finish_Installation.png "Finish Installation")
+
+    Congratulations for finishing your installation! Now start your journey with DMP Assistant!
+
 
 ## Post Installation
 
