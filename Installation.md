@@ -123,6 +123,7 @@ Congratulations for finishing your installation! Now start your journey with DMP
 1) In the terminal, navigate to the dmp assistant folder that you forked, then run `bin/setup` to initialize the project (PLEASE BACKUP your old database first if you need first)
 
 You will see dependencies being installed, sample files being created and corresponding databases being created. Lastly, the Rails server is restarted:
+
 ![Restart Server](bin_setup.png "Finish bin/setup")
 
 2) Make sure you have **npm** (node package manager) installed, Then install the node dependencies by running the Webpacker rake task:
