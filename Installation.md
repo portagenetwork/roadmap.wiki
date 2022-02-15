@@ -1,6 +1,3 @@
-
-> This section is under editing. Please refer to the DMP Roadmap Wiki for now
-
 ## Table of Contents
 
 - [Pre Installation](#pre-installation)
