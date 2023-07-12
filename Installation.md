@@ -22,11 +22,11 @@ DMP Assistant is a **Ruby on Rails** application that requires the following:
 
 You can find more details on how to install Ruby on Rails applications are available from the Ruby on Rails site. 
 
-Refer to the following documentation for installing the MySQL database server and creating your first user and database. Be sure to follow the instructions for your particular environment.
-* MySQL documentation:
-  * Install: http://dev.mysql.com/downloads/mysql/
-  * Create a user: http://dev.mysql.com/doc/refman/8.0/en/create-user.html
-  * Create the database: http://dev.mysql.com/doc/refman/8.0/en/creating-database.html
+Refer to the following documentation for installing the PostgreSQL database server and creating your first user and database. Be sure to follow the instructions for your particular environment.
+* PostgreSQL documentation:
+  * Install: https://www.postgresql.org/download/
+  * Create a user: https://www.postgresql.org/docs/current/sql-createuser.html
+  * Create the database: https://www.postgresql.org/docs/current/sql-createdatabase.html
 
 You may also find the following resources useful:
 * The Getting Started Guide: http://guides.rubyonrails.org/getting_started.html
@@ -48,8 +48,7 @@ git checkout -b [my-branch]
 
 ### Database Preparation
 
-* For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
-* Create a new user called **roadmap_user** using a temporary password **roadmap_password**
+* Create a new user called **postgres** using a temporary password **secret_password**
 * Give the privilege for **roadmap** and **test_db** databases to this user
 
 ### Environmental Variable Configuration
@@ -65,10 +64,11 @@ We are using **secrets** instead of encrypted credentials to handle sensitive in
 | `DEVISE_SECRET_KEY`| for password encrypting | |
 | `DEVISE_PEPPER`| for password encrypting |  |
 | `RAILS_ENV`| for rails environment setup |`development`|
-| `MYSQL_DATABASE`| MySQL database name | `roadmap` |
-| `MYSQL_USER`| MySQL database user | `roadmap_user` |
-| `MYSQL_PASSWORD`| MySQL database password | `roadmap_password` |
-| `MYSQL_ROOT_PASSWORD`| MySQL database root password | `secret_password` |
+| `POSTGRES_DB`| PostgreSQL database name | `roadmap` |
+| `POSTGRES_USER`| PostgreSQL database user | `postgres` |
+| `POSTGRES_PASSWORD`| PostgreSQL database password | `secret_password` |
+| `DATABASE_URL`| PostgreSQL database url | `"postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/${POSTGRES_DB}"` |
+| `DATABASE_TEST_URL`| PostgreSQL test database url | `"postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/test_db"` |
 | `DRAGONFLY_SECRET` | for store data | |
 | `TRANSLATION_IO_API_KEY`| OPTIONAL. Change this if you want to sync with translation.io. Contact support@portagenetwork.ca for detail  | |
 | `WICKED_PDF_PATH` | OPTIONAL. wkhtmltopdf needs to be installed for PDF generation/download. See https://wkhtmltopdf.org for download and setup process | `/usr/local/bin/wkhtmltopdf` |
@@ -76,11 +76,11 @@ We are using **secrets** instead of encrypted credentials to handle sensitive in
 - An example of **minimized** `.env` file to get the DMP Assistant work could looks like:
 
 ```yml
-MYSQL_DATABASE=roadmap
-MYSQL_PASSWORD=roadmap_password
-MYSQL_ROOT_PASSWORD=secret_password
-MYSQL_USER=roadmap_user
-RAILS_ENV=development
+POSTGRES_DB=roadmap
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=mysecretpassword
+DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/${POSTGRES_DB}"
+DATABASE_TEST_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/test_db"
 RECAPTCHA_SECRET_KEY=change_me
 RECAPTCHA_SITE_KEY=change_me
 SECRET_KEY=change_me
@@ -95,9 +95,13 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
 
 2) In the terminal, navigate to the dmp assistant folder that you forked, then run `docker-compose -f docker-compose-development.yml up -d` to run database services in the background. If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre Installation](#pre-installation) step above.
 
-5) Run `rails server` to start the app.
+3) Run `yarn install`
 
-4) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
+4) Run `bundle install`
+
+5) Run `rails s` to start the app.
+
+6) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
     | Email | Password |
     | ---- | ----------- |
     | super_admin@example.com | password123 |
@@ -107,7 +111,7 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
 
 > We will have a new sample database coming soon for you to use. Refer the home page for latest update
 
-5) You should log in successful and see your dashboard:
+7) You should log in successful and see your dashboard:
 
 ![Finish Installation](Finish_Installation.png "Finish Installation")
 
