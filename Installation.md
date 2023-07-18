@@ -78,7 +78,7 @@ We are using **secrets** instead of encrypted credentials to handle sensitive in
 ```yml
 POSTGRES_DB=roadmap
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=mysecretpassword
+POSTGRES_PASSWORD=secret_password
 DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/${POSTGRES_DB}"
 DATABASE_TEST_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1/test_db"
 RECAPTCHA_SECRET_KEY=change_me
@@ -91,13 +91,17 @@ SECRET_KEY_BASE=change_me
 
 We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roadmap">Docker</a> development environment to simplify your journey of the DMP Assistant. We suggest you use the most up-to-date Docker platform for a better development experience.
 
-1) In the terminal, run `docker pull ualbertalib/dmp_roadmap:latest` to get latest version of our docker file
+In the terminal:
 
-2) In the terminal, navigate to the dmp assistant folder that you forked, then run `docker-compose -f docker-compose-development.yml up -d` to run database services in the background. If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre Installation](#pre-installation) step above.
+1) Run `docker pull ualbertalib/dmp_roadmap:latest` to get latest version of our docker file.
 
-3) Run `yarn install`
+2) Navigate to the dmp assistant folder that you forked, then run `docker-compose -f docker-compose-development.yml up -d` to run database services in the background. If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre Installation](#pre-installation) step above.
 
-4) Run `bundle install`
+3) Run `yarn install` to install the package.json dependencies.
+
+4) Run `bundle install` to install the Gemfile dependencies.
+
+5) Run `bin/setup` to apply migrations to the database.
 
 5) Run `rails s` to start the app.
 
