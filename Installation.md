@@ -93,19 +93,40 @@ We provide <a href="https://hub.docker.com/repository/docker/ualbertalib/dmp_roa
 
 In the terminal:
 
-1) Run `docker pull ualbertalib/dmp_roadmap:latest` to get latest version of our docker file.
+1) Get latest version of our docker file:
+    ```
+    docker pull ualbertalib/dmp_roadmap:latest
+    ```
 
-2) Navigate to the dmp assistant folder that you forked, then run `docker-compose -f docker-compose-development.yml up -d` to run database services in the background. If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre Installation](#pre-installation) step above.
+2) Navigate to the dmp assistant folder that you forked, and run the database services in the background:
+    ```
+    docker-compose -f docker-compose-development.yml up -d
+    ```
 
-3) Run `yarn install` to install the package.json dependencies.
+    If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre 
+    Installation](#pre-installation) step above.
 
-4) Run `bundle install` to install the Gemfile dependencies.
+3) Install the package.json dependencies:
+    ```
+    docker pull ualbertalib/dmp_roadmap:latest
+    ```
 
-5) Run `bin/setup` to apply migrations to the database.
+4) Install the Gemfile dependencies:
+    ```
+    bundle install
+    ```
 
-5) Run `rails s` to start the app.
+5) Apply the migrations to the database:
+    ```
+    bin/setup
+    ```
 
-6) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
+6) Start the app:
+    ```
+    rails s
+    ```
+
+7) Verify that the site is running properly by going to http://localhost:3000 using any of the four tested accounts that is load in `seeds.rb`:
     | Email | Password |
     | ---- | ----------- |
     | super_admin@example.com | password123 |
@@ -115,7 +136,7 @@ In the terminal:
 
 > We will have a new sample database coming soon for you to use. Refer the home page for latest update
 
-7) You should log in successful and see your dashboard:
+8) You should log in successful and see your dashboard:
 
 ![Finish Installation](Finish_Installation.png "Finish Installation")
 
