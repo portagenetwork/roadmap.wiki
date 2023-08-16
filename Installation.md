@@ -108,7 +108,7 @@ In the terminal:
 
 3) Install the package.json dependencies:
     ```
-    docker pull ualbertalib/dmp_roadmap:latest
+    yarn install
     ```
 
 4) Install the Gemfile dependencies:
