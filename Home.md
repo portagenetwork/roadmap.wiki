@@ -6,11 +6,11 @@ Developed by **the Digital Research Alliance of Canada (the Alliance)** in colla
 
 This wiki is the main source of documentation for developers and administrators working with (or contributing to) the DMP Assistant project. Use the sidebar to look for the resource you need. Some will direct you to the DMP Roadmap wiki, where you can apply the same techniques to DMP Assistant. 
 
-If you have any suggestions, <a href="mailto:support@portagenetwork.ca">email us</a> and we are looking forward to talking to you! 
+If you have any suggestions, <a href="mailto:dmp-assistant@tech.alliancecan.ca">email us</a> and we are looking forward to talking to you! 
 
 ## Connect with Us
 
-1) Any questions about DMP Assistant can be emailed to support@portagenetwork.ca. A team member will follow up with you soon.
+1) Any questions about DMP Assistant can be emailed to dmp-assistant@tech.alliancecan.ca. A team member will follow up with you soon.
 
 2) Announcements about the DMP Assistant are constantly posted at the <a href="https://alliancecan.ca/">Alliance</a> website.
 
