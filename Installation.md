@@ -100,7 +100,7 @@ In the terminal:
 
 2) Navigate to the dmp assistant folder that you forked, and run the database services in the background:
     ```
-    docker-compose -f docker-compose-development.yml up -d
+    docker compose -f docker-compose-development.yml up -d
     ```
 
     If you see an error said `/roadmap/.env: no such file or directory`, please create `.env` file on root directory referring to [Pre 
