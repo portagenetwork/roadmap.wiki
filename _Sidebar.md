@@ -16,7 +16,7 @@
         * [Through app.po files](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files)
     * [DMP Roadmap - API documentation](https://github.com/DMPRoadmap/roadmap/wiki/API-documentation)
         * [For APIv0](https://github.com/DMPRoadmap/roadmap/wiki/API-V0-Documentation)
-        * [For APIv1](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation-V1)
+        * [For APIv1](https://github.com/DMPRoadmap/roadmap/wiki/API-v1-Documentation)
     * [DMP Roadmap - Upgrading from DMPonline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
     * [DMP Roadmap - Upgrading from DMPRoadmap v1.X to v2.0.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v1.x-to-2.0.0)
     * [DMP Roadmap - Migration to DMP Roadmap](https://github.com/portagenetwork/roadmap/wiki/Migration-to-DMProadmap)
