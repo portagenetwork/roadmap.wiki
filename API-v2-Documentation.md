@@ -2,6 +2,26 @@
 
 This version of the DMP Assistant API allows users to authorize third-party applications to  access the user's resources in DMP Asistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
 
+## Making Requests
+
+All endpoints in this API are relative to the following base URL:
+
+`https://dmp-pgd.ca`
+
+For example:
+
+`https://dmp-pgd.ca/api/v2/heartbeat`
+
+### Authentication
+
+Most endpoints require an OAuth 2.0 access token provided as a Bearer token in the Authorization header.
+
+Example:
+```bash
+curl -H "Authorization: Bearer ${ACCESS_TOKEN_VALUE}" "https://dmp-pgd.ca/api/v2/plans"
+```
+Only the `/api/v2/heartbeat` endpoint does not require authentication.
+
 # Table of Contents
 
 1. [Registering a client application in the system](#registering-a-client-application-in-the-system)
