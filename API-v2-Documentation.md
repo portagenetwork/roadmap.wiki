@@ -85,6 +85,11 @@ None
 | -------- | ------- |
 | 200  | OK  |
 
+### Example request
+```bash
+curl "https://dmp-pgd.ca/api/v2/heartbeat"
+```
+
 ### Example value
 ```JSON
 {
@@ -114,6 +119,11 @@ None
 | -------- | ------- |
 | 200  | OK  |
 
+### Example request
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/me"
+```
+
 ### Example value
 ```JSON
 {
@@ -136,7 +146,7 @@ In addition, we will also be developing support for the Client Credentials (CC) 
 GET /api/v2/plans
 | Method | Path | Description |
 | -------- | ------- | ------- |
-| GET  | /api/v2/plans    | Returns the plans that the resource owner  has access to. |
+| GET  | /api/v2/plans    | Returns the plans that the resource owner has access to. |
 
 ### Parameters
 A flag titled `complete` can be included as `?complete=true` to form the endpoint `/api/v2/plans?complete=true`. This returns all questions and answers of all plans. It defaults to false and thereby is compliant with the RDA metadata standard, but can be  passed in with a value of true to include the questions and answers of the plan.
@@ -145,6 +155,17 @@ A flag titled `complete` can be included as `?complete=true` to form the endpoin
 | Code | Description |
 | -------- | ------- |
 | 200  | OK  |
+
+### Example requests
+Retrieve all resource owner plans:
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans"
+```
+Retrieve all resource owner plans, including all questions and answers:
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans?complete=true"
+```
+
 
 ### Example value
 ```JSON
@@ -196,12 +217,22 @@ GET /api/v2/plans/:id
 | GET  | /api/v2/plans/:id    | Returns the plan with the specified id. |
 
 ### Parameters
-This endpoint will also support the `?complete=TRUE` flag, which will return all questions and answers to the plan with the specified id.
+This endpoint will also support the `?complete=true` flag, which will return all questions and answers to the plan with the specified id.
 
 ### Responses
 | Code | Description |
 | -------- | ------- |
 | 200  | OK  |
+
+### Example requests
+Retrieve a plan:
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123"
+```
+Retrieve a plan, including all questions and answers:
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123?complete=true"
+```
 
 ### Example value
 ```JSON
@@ -319,6 +350,11 @@ None
 | Code | Description |
 | -------- | ------- |
 | 200  | OK  |
+
+### Example request
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/templates"
+```
 
 ### Example value
 ```JSON
