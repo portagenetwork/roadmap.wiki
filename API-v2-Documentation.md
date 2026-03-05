@@ -1,6 +1,6 @@
-# DMPRoadmap API - Version 2
+# DMP Assistant API - Version 2
 
-This version of the DMPRoadmap API allows users to authorize third-party applications to  access the user's resources in dmp_assistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
+This version of the DMP Assistant API allows users to authorize third-party applications to  access the user's resources in DMP Asistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
 
 # Table of Contents
 
@@ -11,7 +11,7 @@ This version of the DMPRoadmap API allows users to authorize third-party applica
 5. [Templates](#Templates)
 
 ## Registering a client application in the system
-Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who  has an account in both systems will be able to pull their resources from DMPRoadmap  into the third-party application. 
+Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who has an account in both systems will be able to pull their resources from DMP Assistant into the third-party application. 
 
 To register a third-party application, a request must be made to the DMP Assistant service team to enable the application from their administrative functions.
 
@@ -43,7 +43,7 @@ None
 ### Example value
 ```JSON
 { 
- "application": "DMPRoadmap", 
+ "application": "DMP Assistant", 
  "source": "GET /api/v2/heartbeat", 
  "time": "2020-02-13T19:47:04-07:00", 
  "caller": "::1", 
@@ -104,7 +104,7 @@ A flag titled ‘complete’ can be included as `?complete=true` to form the end
 ### Example value
 ```JSON
 { 
- "application": "DMPRoadmap", 
+ "application": "DMP Assistant", 
  "source": "GET /api/v2/plans", 
  "time": "2020-06-11T15:32:04-07:00", 
  "caller": "User/ApiClient name", 
@@ -161,7 +161,7 @@ This endpoint will also support the `?complete=TRUE` flag, which will return all
 ### Example value
 ```JSON
 {
- "application": "DMPRoadmap", 
+ "application": "DMP Assistant", 
  "source": "GET /api/v2/plans/123", 
  "time": "2020-02-07 14:04:01 UTC", 
  "caller": "User/ApiClient name", 
@@ -270,7 +270,7 @@ None
 ### Example value
 ```JSON
 { 
- "application": "DMPRoadmap", 
+ "application": "DMP Assistant", 
  "source": "GET /api/v2/templates", 
  "time": "2020-05-13T22:23:29-07:00", 
  "caller": "your User/ApiClient name", 
