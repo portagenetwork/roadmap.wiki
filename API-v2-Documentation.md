@@ -20,17 +20,42 @@ Example:
 ```bash
 curl -H "Authorization: Bearer ${ACCESS_TOKEN_VALUE}" "https://dmp-pgd.ca/api/v2/plans"
 ```
-Only the `/api/v2/heartbeat` endpoint does not require authentication.
+(Only the `/api/v2/heartbeat` endpoint does not require authentication.)
 
 # Table of Contents
 
-1. [Registering a client application in the system](#registering-a-client-application-in-the-system)
+1. [Authentication](#authentication)
+   - [Generating a user access token](#generating-a-user-access-token)
+   - [Registering a client application in the system](#registering-a-client-application-in-the-system)
 2. [Pagination](#Pagination)
 3. [Basic Endpoints](#Endpoints)
 4. [Retrieving Plans](#plans)
 5. [Templates](#Templates)
 
-## Registering a client application in the system
+## Authentication
+
+### Generating a user access token
+Users can generate an access token directly from their DMP Assistant account.
+
+1. Sign in to your **DMP Assistant** account.
+2. Navigate to **Edit Profile** (`https://dmp-pgd.ca/users/edit`).
+3. Select the **API Access** tab.
+4. Click **Regenerate token** to generate a new access token.
+
+After generating a token, it can be used to authenticate API requests by including it in the Authorization header using the Bearer token format:
+
+`Authorization: Bearer <ACCESS_TOKEN_VALUE>`
+
+Example request:
+
+```bash
+curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans"
+```
+
+Note: Regenerating an access token will invalidate any previously issued token associated with the account.
+
+
+### Registering a client application in the system
 Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who has an account in both systems will be able to pull their resources from DMP Assistant into the third-party application. 
 
 To register a third-party application, a request must be made to the DMP Assistant service team to enable the application from their administrative functions.
