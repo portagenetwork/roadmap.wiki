@@ -83,7 +83,7 @@ None
 ### Plans
 We have updated the design of the `/api/v2/plans` endpoint, which only supports the Authorization Code Grant (ACG) flow at the time of writing (2025-01-30), so that it is  only the plans that the user has an active role with that are returned.
  
-However, we are working on a new feature such that a user will have to verify that they  are a member of an organisation (using SSO) before they can switch to the organisation in DMP Assistant. Once this new feature is in place, we can update the `/api/v2/plans endpoint`  so that the plans shared with the user's organisation in DMP Assistant are also returned in  the response.
+However, we are working on a new feature such that a user will have to verify that they  are a member of an organisation (using SSO) before they can switch to the organisation in DMP Assistant. Once this new feature is in place, we can update the `/api/v2/plans` endpoint  so that the plans shared with the user's organisation in DMP Assistant are also returned in  the response.
 
 In addition, we will also be developing support for the Client Credentials (CC) flow in the  v2 API. That flow will be for organisational admins (whereas the ACG flow is for  standard users) and so we will ensure that org-admins will be able to retrieve their own  plans (i.e. plans they have an active role with) as well as the plans of their organisation in DMP Assistant. 
 
@@ -94,7 +94,7 @@ GET /api/v2/plans
 | GET  | /api/v2/plans    | Returns the plans that the resource owner  has access to. |
 
 ### Parameters
-A flag titled ‘complete’ can be included as `?complete=true` to form the endpoint `/api/v2/plans?complete=true`. This returns all questions and answers of all plans. It defaults to false and thereby is compliant with the RDA metadata standard, but can be  passed in with a value of true to include the questions and answers of the plan.
+A flag titled `complete` can be included as `?complete=true` to form the endpoint `/api/v2/plans?complete=true`. This returns all questions and answers of all plans. It defaults to false and thereby is compliant with the RDA metadata standard, but can be  passed in with a value of true to include the questions and answers of the plan.
 
 ### Responses
 | Code | Description |
