@@ -42,16 +42,16 @@ None
 
 ### Example value
 ```JSON
-{ 
- "application": "DMP Assistant", 
- "source": "GET /api/v2/heartbeat", 
- "time": "2020-02-13T19:47:04-07:00", 
- "caller": "::1", 
- "code": 200, 
- "message": "OK", 
- "total_items": 0, 
- "items": [] 
-} 
+{
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/heartbeat",
+  "time": "2020-02-13T19:47:04-07:00",
+  "caller": "::1",
+  "code": 200,
+  "message": "OK",
+  "total_items": 0,
+  "items": []
+}
 ```
 
 ### Me
@@ -72,12 +72,12 @@ None
 ### Example value
 ```JSON
 {
-    "firstname": "DMP",
-    "surname": "Administrator",
-    "email": "dittest@ualberta.ca",
-    "organisation": "Digital Research Alliance of Canada",
-    "language": "English (CA)"
-} 
+  "firstname": "DMP",
+  "surname": "Administrator",
+  "email": "dittest@ualberta.ca",
+  "organisation": "Digital Research Alliance of Canada",
+  "language": "English (CA)"
+}
 ```
 
 ### Plans
@@ -103,46 +103,46 @@ A flag titled ‘complete’ can be included as `?complete=true` to form the end
 
 ### Example value
 ```JSON
-{ 
- "application": "DMP Assistant", 
- "source": "GET /api/v2/plans", 
- "time": "2020-06-11T15:32:04-07:00", 
- "caller": "User/ApiClient name", 
- "code": 200, 
- "message": "OK", 
- "page": 1, 
- "per_page": 20, 
- "total_items": 248, 
- "next": "/api/v2/plans?page=2&per_page=20", 
- "items": [ 
- { 
- "dmp": { 
- "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-CommonStandard/tree/master/examples/JSON/JSON-schema/1.0", 
- "title": "USGS CDR/ECV DMP",
- "language": "eng", 
- "created": "2013-01-07T19:06:11Z", 
- "modified": "2020-04-27T22:38:23Z", 
- "ethical_issues_exist": "unknown", 
- "dmp_id": { 
- "type": "url", 
- "identifier": "http://localhost:3000/api/v2/plans/5119" 
- }, 
- "contact": { 
- "name": "Jane Doe", 
- "mbox": "jane.doe@example.org", 
- "affiliation": { 
- "name": "Example University", 
- "abbreviation": "EU", 
- "affiliation_id": { 
- "type": "ror", 
- "identifier": "https://ror.org/124abc0000a" 
- } 
- } 
- } 
- } 
- } 
- ] 
-} 
+{
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/plans",
+  "time": "2020-06-11T15:32:04-07:00",
+  "caller": "User/ApiClient name",
+  "code": 200,
+  "message": "OK",
+  "page": 1,
+  "per_page": 20,
+  "total_items": 248,
+  "next": "/api/v2/plans?page=2&per_page=20",
+  "items": [
+    {
+      "dmp": {
+        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-CommonStandard/tree/master/examples/JSON/JSON-schema/1.0",
+        "title": "USGS CDR/ECV DMP",
+        "language": "eng",
+        "created": "2013-01-07T19:06:11Z",
+        "modified": "2020-04-27T22:38:23Z",
+        "ethical_issues_exist": "unknown",
+        "dmp_id": {
+          "type": "url",
+          "identifier": "http://localhost:3000/api/v2/plans/5119"
+        },
+        "contact": {
+          "name": "Jane Doe",
+          "mbox": "jane.doe@example.org",
+          "affiliation": {
+            "name": "Example University",
+            "abbreviation": "EU",
+            "affiliation_id": {
+              "type": "ror",
+              "identifier": "https://ror.org/124abc0000a"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
 ```
 
 GET /api/v2/plans/:id
@@ -161,96 +161,104 @@ This endpoint will also support the `?complete=TRUE` flag, which will return all
 ### Example value
 ```JSON
 {
- "application": "DMP Assistant", 
- "source": "GET /api/v2/plans/123", 
- "time": "2020-02-07 14:04:01 UTC", 
- "caller": "User/ApiClient name", 
- "code": 200, 
- "message": "OK", 
- "total_items": 1, 
- "items": [{ 
- "dmp": { 
- "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common Standard/tree/master/examples/JSON/JSSON-schema/1.0",  "title": "Examination of some interesting topics in biochemistry",  "language": "eng", 
- "created": "2019-08-19T15:45:07Z", 
- "modified": "2020-04-24T22:28:22Z", 
- "ethical_issues_exist": "unknown", 
- "dmp_id": { 
- "type": "url", 
- "identifier": "http://localhost:3000/api/v2/plans/123" 
- }, 
- "contact": { 
- "name": "Jane Doe", 
- "mbox": "jane.doe@example.edu", 
- "affiliation": { 
- "name": "Example University", 
- "abbreviation": "EU", 
- "affiliation_id": { 
- "type": "ror", 
- "identifier": "https://ror.org/124abc0000a" 
- } 
- }, 
- "contact_id": { 
- "type": "orcid", 
- "identifier": "0000-0000-0000-0000" 
- } 
- }, 
- "contributor": [ 
- { 
- "name": "John Smith", 
- "mbox": "john.smith@un.edu", 
- "role": [ 
- "https://dictionary.casrai.org/Contributor_Roles/Data_curation",  "https://dictionary.casrai.org/Contributor_Roles/Investigation"  ], 
- "affiliation": { 
- "name": "University of Nowhere", 
- "abbreviation": "UofN", 
- "affiliation_id": { 
- "type": "ror", 
- "identifier": "https://ror.org/123abc45y" 
- } 
- }, 
- "contributor_id": { 
- "type": "orcid",
- "identifier": "https://orcid.org/0000-0000-0000-0000" 
- } 
- } 
- ], 
- "project": [ 
- { 
- "title": "Examination of some interesting topics in biochemistry" 
- } 
- ], 
- "dataset": [ 
- { 
- "title": "DMP Dataset", 
- "personal_data": "unknown", 
- "sensitive_data": "unknown", 
- "dataset_id": { 
- "type": "url", 
- "identifier": "http://localhost:3000/api/v2/plans/123" 
- }, 
- "distribution": [ 
- { 
- "title": "PDF - Testing our maDMP JSON export", 
- "data_access": "open", 
- "download_url": "http://localhost:3000/plans/123/export.pdf", 
- "format": ["application/pdf"] 
- } 
- ] 
- } 
- ], 
- "extension": [ 
- { 
- "dmproadmap": { 
- "template": { 
- "id": 437, 
- "title": "EF - Biochemistry" 
- } 
- } 
- } 
- ] 
- } 
- }] 
-} 
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/plans/123",
+  "time": "2020-02-07 14:04:01 UTC",
+  "caller": "User/ApiClient name",
+  "code": 200,
+  "message": "OK",
+  "total_items": 1,
+  "items": [
+    {
+      "dmp": {
+        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common Standard/tree/master/examples/JSON/JSSON-schema/1.0",
+        "title": "Examination of some interesting topics in biochemistry",
+        "language": "eng",
+        "created": "2019-08-19T15:45:07Z",
+        "modified": "2020-04-24T22:28:22Z",
+        "ethical_issues_exist": "unknown",
+        "dmp_id": {
+          "type": "url",
+          "identifier": "http://localhost:3000/api/v2/plans/123"
+        },
+        "contact": {
+          "name": "Jane Doe",
+          "mbox": "jane.doe@example.edu",
+          "affiliation": {
+            "name": "Example University",
+            "abbreviation": "EU",
+            "affiliation_id": {
+              "type": "ror",
+              "identifier": "https://ror.org/124abc0000a"
+            }
+          },
+          "contact_id": {
+            "type": "orcid",
+            "identifier": "0000-0000-0000-0000"
+          }
+        },
+        "contributor": [
+          {
+            "name": "John Smith",
+            "mbox": "john.smith@un.edu",
+            "role": [
+              "https://dictionary.casrai.org/Contributor_Roles/Data_curation",
+              "https://dictionary.casrai.org/Contributor_Roles/Investigation"
+            ],
+            "affiliation": {
+              "name": "University of Nowhere",
+              "abbreviation": "UofN",
+              "affiliation_id": {
+                "type": "ror",
+                "identifier": "https://ror.org/123abc45y"
+              }
+            },
+            "contributor_id": {
+              "type": "orcid",
+              "identifier": "https://orcid.org/0000-0000-0000-0000"
+            }
+          }
+        ],
+        "project": [
+          {
+            "title": "Examination of some interesting topics in biochemistry"
+          }
+        ],
+        "dataset": [
+          {
+            "title": "DMP Dataset",
+            "personal_data": "unknown",
+            "sensitive_data": "unknown",
+            "dataset_id": {
+              "type": "url",
+              "identifier": "http://localhost:3000/api/v2/plans/123"
+            },
+            "distribution": [
+              {
+                "title": "PDF - Testing our maDMP JSON export",
+                "data_access": "open",
+                "download_url": "http://localhost:3000/plans/123/export.pdf",
+                "format": [
+                  "application/pdf"
+                ]
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "dmproadmap": {
+              "template": {
+                "id": 437,
+                "title": "EF - Biochemistry"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
 ```
 
 ### Templates
@@ -269,38 +277,39 @@ None
 
 ### Example value
 ```JSON
-{ 
- "application": "DMP Assistant", 
- "source": "GET /api/v2/templates", 
- "time": "2020-05-13T22:23:29-07:00", 
- "caller": "your User/ApiClient name", 
- "code": 200, 
- "message": "OK", 
- "page": 1, 
- "per_page": 20, 
- "total_items": 38, 
- "next": "/api/v2/templates?page=2&per_page=20", 
- "items": [ 
- { 
- "dmp_template": { 
- "title": "EF - Biochemistry", 
- "description": "A biochemistry template for the Example Funder",  "version": 3, 
- "created": "2018-02-13T07:18:08Z", 
- "modified": "2018-04-18T18:18:36Z", 
- "affiliation": { 
- "name": "Example Funder", 
- "abbreviation": "EF", 
- "affiliation_id": { 
- "type": "ror", 
- "identifier": "https://ror.org/000aaa0000" 
- } 
- }, 
- "template_id": { 
- "type": "dmproadmap", 
- "identifier": "437" 
- } 
- } 
- } 
- ] 
+{
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/templates",
+  "time": "2020-05-13T22:23:29-07:00",
+  "caller": "your User/ApiClient name",
+  "code": 200,
+  "message": "OK",
+  "page": 1,
+  "per_page": 20,
+  "total_items": 38,
+  "next": "/api/v2/templates?page=2&per_page=20",
+  "items": [
+    {
+      "dmp_template": {
+        "title": "EF - Biochemistry",
+        "description": "A biochemistry template for the Example Funder",
+        "version": 3,
+        "created": "2018-02-13T07:18:08Z",
+        "modified": "2018-04-18T18:18:36Z",
+        "affiliation": {
+          "name": "Example Funder",
+          "abbreviation": "EF",
+          "affiliation_id": {
+            "type": "ror",
+            "identifier": "https://ror.org/000aaa0000"
+          }
+        },
+        "template_id": {
+          "type": "dmproadmap",
+          "identifier": "437"
+        }
+      }
+    }
+  ]
 }
 ```
