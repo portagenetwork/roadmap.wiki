@@ -36,7 +36,7 @@ curl -H "Authorization: Bearer ${ACCESS_TOKEN_VALUE}" "https://dmp-pgd.ca/api/v2
 
 For simple integrations and testing, users can generate an access token directly from the DMP Assistant interface as described below.
 
-Third-party applications that need to authenticate users programmatically should use the [OAuth 2.0 Authorization Code Grant flow](https://github.com/portagenetwork/roadmap/wiki/OAuth-2.0-Authorization-Code-Grant-Flow).
+Third-party applications that need to authenticate users programmatically should consult [OAuth 2.0 Authentication](https://github.com/portagenetwork/roadmap/wiki/OAuth-2.0-Authentication).
 
 ### Generating a user access token
 Users can generate an access token directly from their DMP Assistant account.
