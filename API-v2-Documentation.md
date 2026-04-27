@@ -552,11 +552,11 @@ curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/
           "identifier": "437"
         },
         "questions": [
-                    {
-                        "question_id": 68954,
-                        "text": "Which RDC datasets will be used in the research?"
-                    },
-                    ]
+          {
+            "question_id": 68954,
+            "text": "Which RDC datasets will be used in the research?"
+          },
+           ]
       }
     }
   ]
