@@ -342,6 +342,128 @@ curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/
 }
 ```
 
+## Create a Plan
+If the User is an Admin they can retrieve any plan for their Organization. If they are just an ApiClient, then the plan must have been created by that client.
+
+When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
+
+The default DCC template will be used if you do not specify a template in the `extensions` block.
+
+### POST /api/v2/plans
+Format: 
+```
+<BASE_URL>/api/v2/plans
+```
+
+Example using curl:
+```shell
+curl -v -X POST https://localhost:3000/api/v2/plans \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Server-Agent: Your Application Name" \
+  -H "Authorization: Bearer [Your Authorization Token]"
+```
+
+This endpoint expects you to pass in a RDA Common Standard representation of a DMP as JSON:
+```JSON
+{
+  "total_items": 1,
+  "items": [{
+    "dmp": {
+      "title": "Examination of some interesting topics in biochemistry",
+      "contact": {
+        "name": "Jane Doe",
+        "mbox": "jane.doe@example.edu",
+        "affiliation": {
+          "name": "Example University"
+        },
+        "contact_id": {
+          "type": "orcid",
+          "identifier": "0000-0000-0000-0000"
+        }
+      },
+      "contributor": [
+        {
+          "name": "John Smith",
+          "mbox": "john.smith@un.edu",
+          "role": [
+            "https://dictionary.casrai.org/Contributor_Roles/Data_curation",
+            "https://dictionary.casrai.org/Contributor_Roles/Investigation"
+          ],
+          "affiliation": {
+            "name": "University of Nowhere",
+            "affiliation_id": {
+              "type": "ror",
+              "identifier": "https://ror.org/123abc45y"
+            }
+          },
+          "contributor_id": {
+            "type": "orcid",
+            "identifier": "https://orcid.org/0000-0000-0000-0000"
+          }
+        }
+      ],
+      "extension": [
+        {
+          "dmproadmap": {
+            "template": {
+              "id": 3
+            }
+          }
+        }
+      ]
+    }
+  }]
+}
+```
+
+The minimum amount of information required by DMPRoadmap is a DMP title and a contact email:
+```JSON
+{
+  "total_items": 1,
+  "items": [{
+    "dmp": {
+      "title": "Examination of some interesting topics in biochemistry",
+      "contact": {
+        "mbox": "jane.doe@example.edu"
+      }
+    }
+  }]
+}
+```
+
+### Response
+If a new DMP was successfully created an HTTP 201 Created is returned:
+```JSON
+{ 
+  "application": "DMPRoadmap",
+  "source": "POST /api/v2/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
+  "caller": "User/ApiClient name",
+  "code": 201, 
+  "message": "CREATED", 
+  "total_items": 0, 
+  "items": [{
+    "dmp": "<< See an example of the full DMP JSON below in the 'Retrieve a Plan' section >>"
+  }],
+  "errors": [],
+}
+```
+If the request’s JSON was not properly formatted or does not contain the minimum amount of information to create a new DMP then an HTTP 400 Bad Request will be returned along with the following JSON body:
+```JSON
+{ 
+  "application": "DMPRoadmap",
+  "source": "POST /api/v2/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
+  "caller": "User/ApiClient name",
+  "code": 400,
+  "message": "BAD REQUEST", 
+  "total_items": 0, 
+  "items": [],
+  "errors": ["dmp title cannot be blank", "invalid JSON format", "contact email cannot be blank", "etc."],
+}
+```
+
 ### Templates
 GET /api/v2/templates
 | Method | Path | Description |
