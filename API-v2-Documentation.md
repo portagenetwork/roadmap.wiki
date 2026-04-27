@@ -472,7 +472,7 @@ PUT /api/v2/plans/:id
 | PUT  | /api/v2/plans/:id    | Edits the plan's answers |
 
 ### Parameters
-This endpoint will need to include an `answers` list that includes the `question_id` of the question being edited and the `text` of the answer. The answer in `text` will override whatever existing answer there is,ot will be the answer of the question if it is unanswered.
+This endpoint will need to include an `answers` list that includes the `question_id` of the question being edited and the `text` of the answer. The answer in `text` will override whatever existing answer there is, and it will be the answer of the question if it is unanswered.
 
 ### Responses
 | Code | Description |
@@ -550,7 +550,13 @@ curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/
         "template_id": {
           "type": "dmproadmap",
           "identifier": "437"
-        }
+        },
+        "questions": [
+                    {
+                        "question_id": 68954,
+                        "text": "Which RDC datasets will be used in the research?"
+                    },
+                    ]
       }
     }
   ]
