@@ -342,7 +342,7 @@ curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/
 }
 ```
 
-## Create a Plan
+### Create a Plan
 If the User is an Admin they can retrieve any plan for their Organization. If they are just an ApiClient, then the plan must have been created by that client.
 
 When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
@@ -461,6 +461,41 @@ If the request’s JSON was not properly formatted or does not contain the minim
   "total_items": 0, 
   "items": [],
   "errors": ["dmp title cannot be blank", "invalid JSON format", "contact email cannot be blank", "etc."],
+}
+```
+
+### Edit Plan Answers
+
+GET /api/v2/plans/:id
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| PUT  | /api/v2/plans/:id    | Edits the plan's answers |
+
+### Parameters
+This endpoint will need to include an `answers` list that includes the `question_id` of the question being edited and the `text` of the answer. The answer in `text` will override whatever existing answer there is,ot will be the answer of the question if it is unanswered.
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Example requests
+Edit a plan
+```bash
+curl -X PUT "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123" \ -d '{
+  "answers": [
+    { "question_id": 101, "text": "We will store data securely." }
+  ]
+}'
+```
+
+### Example value
+```JSON
+{
+  "answers": [
+    { "question_id": 101, "text": "We will store data securely." },
+    { "question_id": 102, "text": "Data will be anonymized." }
+  ]
 }
 ```
 
