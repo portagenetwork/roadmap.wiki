@@ -466,7 +466,7 @@ If the request’s JSON was not properly formatted or does not contain the minim
 
 ### Edit Plan Answers
 
-GET /api/v2/plans/:id
+PUT /api/v2/plans/:id
 | Method | Path | Description |
 | -------- | ------- | ------- |
 | PUT  | /api/v2/plans/:id    | Edits the plan's answers |
