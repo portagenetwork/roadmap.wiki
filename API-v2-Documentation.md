@@ -343,9 +343,7 @@ curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/
 ```
 
 ### Create a Plan
-If the User is an Admin they can retrieve any plan for their Organization. If they are just an ApiClient, then the plan must have been created by that client.
-
-When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
+When a plan is created via the API, the individual making the request becomes the owner of the plan. This is in contrast to behaviour in the V1 API, where the user in the 'contact' section becomes the owner of the plan, as the 'contact' section is no longer necessary for plan creation.
 
 The default DCC template will be used if you do not specify a template in the `extensions` block.
 
@@ -367,42 +365,16 @@ curl -v -X POST https://localhost:3000/api/v2/plans \
 This endpoint expects you to pass in a RDA Common Standard representation of a DMP as JSON:
 ```JSON
 {
-  "total_items": 1,
-  "items": [{
     "dmp": {
       "title": "Examination of some interesting topics in biochemistry",
       "contact": {
         "name": "Jane Doe",
         "mbox": "jane.doe@example.edu",
-        "affiliation": {
-          "name": "Example University"
-        },
-        "contact_id": {
-          "type": "orcid",
-          "identifier": "0000-0000-0000-0000"
-        }
+        "affiliation": { "name": "Example University" }
       },
-      "contributor": [
-        {
-          "name": "John Smith",
-          "mbox": "john.smith@un.edu",
-          "role": [
-            "https://dictionary.casrai.org/Contributor_Roles/Data_curation",
-            "https://dictionary.casrai.org/Contributor_Roles/Investigation"
-          ],
-          "affiliation": {
-            "name": "University of Nowhere",
-            "affiliation_id": {
-              "type": "ror",
-              "identifier": "https://ror.org/123abc45y"
-            }
-          },
-          "contributor_id": {
-            "type": "orcid",
-            "identifier": "https://orcid.org/0000-0000-0000-0000"
-          }
-        }
-      ],
+      "dataset": [{
+        "title": "Biochemistry Research Data"
+      }],
       "extension": [
         {
           "dmproadmap": {
@@ -413,22 +385,18 @@ This endpoint expects you to pass in a RDA Common Standard representation of a D
         }
       ]
     }
-  }]
-}
+  }
 ```
 
 The minimum amount of information required by DMPRoadmap is a DMP title and a contact email:
 ```JSON
 {
-  "total_items": 1,
-  "items": [{
     "dmp": {
       "title": "Examination of some interesting topics in biochemistry",
       "contact": {
         "mbox": "jane.doe@example.edu"
       }
     }
-  }]
 }
 ```
 
