@@ -465,7 +465,7 @@ PUT /api/v2/plans/:id
 | PUT  | /api/v2/plans/:id    | Edits the plan's answers |
 
 ### Parameters
-This endpoint will need to include an `answers` list that includes the `question_id` of the question being edited and the `text` of the answer. The answer in `text` will override whatever existing answer there is, and it will be the answer of the question if it is unanswered.
+This endpoint will need to include an `answers` list that includes the `question_id` of the question being edited and the `value` of the answer. The answer in `value` will override whatever existing answer there is, and it will be the answer of the question if it is unanswered.
 
 ### Responses
 | Code | Description |
@@ -477,7 +477,7 @@ Edit a plan
 ```bash
 curl -X PUT "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123" \ -d '{
   "answers": [
-    { "question_id": 101, "text": "We will store data securely." }
+    { "question_id": 101, "value": "We will store data securely." }
   ]
 }'
 ```
@@ -486,8 +486,8 @@ curl -X PUT "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api
 ```JSON
 {
   "answers": [
-    { "question_id": 101, "text": "We will store data securely." },
-    { "question_id": 102, "text": "Data will be anonymized." }
+    { "question_id": 101, "value": "We will store data securely." },
+    { "question_id": 102, "value": "Data will be anonymized." }
   ]
 }
 ```
