@@ -343,99 +343,133 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
 ```
 
 ### Create a Plan
-When a plan is created via the API, the individual making the request becomes the owner of the plan. This is in contrast to behaviour in the V1 API, where the user in the 'contact' section becomes the owner of the plan.
-
-The default DCC template will be used if you do not specify a template in the `extensions` block.
+Creates a new plan
 
 ### POST /api/v2/plans
-Format: 
-```
-<BASE_URL>/api/v2/plans
-```
 
-Example using curl:
-```shell
-curl -v -X POST https://localhost:3000/api/v2/plans \
+
+### Authentication
+
+Uses the standard authentication method described in [OAuth 2.0 Authentication](https://github.com/portagenetwork/roadmap/wiki/OAuth-2.0-Authentication).
+
+The access token must include:
+```
+scope=write
+```
+The plan is created on behalf of the user associated with the access token.
+
+### Request:
+```curl
+curl -v -X POST https://dmp-pgd.ca/api/v2/plans \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -H "Server-Agent: Your Application Name" \
-  -H "Authorization: Bearer [Your Authorization Token]"
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
 ```
 
+### Request Body
+
+Follows the [RDA DMP Common Standard v1.x JSON schema](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard).
+
+### Notes
+
+- The `contact` section is not used and should be omitted.
+- The authenticated user is used as the DMP contact.
+- If no template is specified, the default template will be used:
+  https://dmp-pgd.ca/template_export/878086536.pdf
+
+### Optional fields
+
+- `dmproadmap_template_id`
+- `dmproadmap_funding_opportunity_id`
+- `dmproadmap_host_id`
+- `affiliation` (within `contributor`)
+
+### Field requirements
+
+- `dmp_id` is optional. If provided, it will be returned as `dmproadmap_external_system_id`.
+
+- `contributor.role` must use values from:
+  https://credit.niso.org/contributor-roles
+
+- `affiliation.affiliation_id` and `funding.funder_id` must come from:
+  https://ror.org  
+  https://www.crossref.org/services/funder-registry/
+
+- `distribution.host.dmproadmap_host_id` must come from:
+  https://www.re3data.org
+
+- `license.license_ref` must come from:
+  https://spdx.org/licenses/
+
+- Only one license per dataset distribution is supported.
+
 This endpoint expects you to pass in a RDA Common Standard representation of a DMP as JSON:
-```JSON
+### Example
+
+```json
 {
   "dmp": {
-    "title": "Examination of some interesting topics in biochemistry",
-    "contact": {
-      "name": "Jane Doe",
-      "mbox": "jane.doe@example.edu",
-      "affiliation": {
-        "name": "Example University"
-      }
+    "title": "Example DMP",
+    "description": "Example description",
+    "language": "eng",
+    "ethical_issues_exist": "unknown",
+    "dmp_id": {
+      "type": "other",
+      "identifier": "internal-id-123"
     },
     "contributor": [
       {
-        "name": "John Smith",
-        "mbox": "john.smith@un.edu",
+        "name": "Samantha Smith",
+        "mbox": "samantha.smith@example.org",
         "role": [
-          "https://dictionary.casrai.org/Contributor_Roles/Data_curation",
-          "https://dictionary.casrai.org/Contributor_Roles/Investigation"
-        ],
-        "affiliation": {
-          "name": "University of Nowhere",
-          "affiliation_id": {
-            "type": "ror",
-            "identifier": "https://ror.org/123abc45y"
-          }
-        },
-        "contributor_id": {
-          "type": "orcid",
-          "identifier": "https://orcid.org/0000-0000-0000-0000"
-        }
+          "http://credit.niso.org/contributor-roles/investigation"
+        ]
       }
     ],
     "dataset": [
       {
-        "title": "Biochemistry Research Data"
+        "type": "dataset",
+        "title": "Sample Dataset",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "distribution": [
+          {
+            "title": "Dataset Distribution",
+            "data_access": "embargoed",
+            "host": {
+              "title": "Example Repository",
+              "dmproadmap_host_id": {
+                "type": "url",
+                "identifier": "https://www.re3data.org/api/v1/repository/r3d100011533"
+              }
+            },
+            "license": [
+              {
+                "license_ref": "http://spdx.org/licenses/EUPL-1.0.json"
+              }
+            ]
+          }
+        ]
       }
     ],
-    "extension": [
-      {
-        "dmproadmap": {
-          "template": {
-            "id": 3
-          }
-        }
-      }
-    ]
+    "dmproadmap_template": {
+      "id": 999
+    }
   }
 }
 ```
 
-The minimum amount of information required by DMPRoadmap is a DMP title and a contact email:
-```JSON
-{
-    "dmp": {
-      "title": "Examination of some interesting topics in biochemistry",
-      "contact": {
-        "mbox": "jane.doe@example.edu"
-      }
-    }
-}
-```
 
 ### Response
 If a new DMP was successfully created an HTTP 201 Created is returned:
 ```JSON
 { 
-  "application": "DMPRoadmap",
+  "application": "DMP Assistant",
   "source": "POST /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
-  "caller": "User/ApiClient name",
+  "caller": "Oauth App name",
   "code": 201, 
-  "message": "CREATED", 
-  "total_items": 0, 
+  "message": "Created", 
   "items": [{
     "dmp": "<< See an example of the full DMP JSON below in the 'Retrieve a Plan' section >>"
   }],
@@ -445,7 +479,7 @@ If a new DMP was successfully created an HTTP 201 Created is returned:
 If the request’s JSON was not properly formatted or does not contain the minimum amount of information to create a new DMP then an HTTP 400 Bad Request will be returned along with the following JSON body:
 ```JSON
 { 
-  "application": "DMPRoadmap",
+  "application": "DMP Assistant",
   "source": "POST /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
@@ -453,7 +487,7 @@ If the request’s JSON was not properly formatted or does not contain the minim
   "message": "BAD REQUEST", 
   "total_items": 0, 
   "items": [],
-  "errors": ["dmp title cannot be blank", "invalid JSON format", "contact email cannot be blank", "etc."],
+  "errors": ["dmp title cannot be blank", "invalid JSON format", "etc."],
 }
 ```
 
