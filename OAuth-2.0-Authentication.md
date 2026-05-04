@@ -101,9 +101,9 @@ Example request:
 curl -X POST https://dmp-pgd.ca/oauth/token \
   -H "Accept: application/json" \
   -d "grant_type=authorization_code" \
-  -d "client_id=12345" \
-  -d "client_secret=ABCDEFG" \
-  -d "code=MY_AUTHORIZATION_CODE" \
+  -d "client_id=YOUR_CLIENT_ID" \
+  -d "client_secret=YOUR_CLIENT_SECRET" \
+  -d "code=YOUR_AUTHORIZATION_CODE" \
   -d "redirect_uri=http://127.0.0.1:3000/oauth/callback"
 ```
 The `redirect_uri` must match the URI used in the authorization request.
@@ -113,10 +113,10 @@ The `redirect_uri` must match the URI used in the authorization request.
 If the request is successful, the server will return an `HTTP 200 OK` response along with a JSON payload similar to the following:
 ```json
 { 
-  "access_token":"XknT9KDtF3jQu9K5mxxYhZ0IO6mxbMMg6CWWJr1SPg",
+  "access_token":"NEW_ACCESS_TOKEN",
   "token_type":"Bearer",
   "expires_in":7200,
-  "refresh_token":"C6LgXqBAiC_clKKCxFsN25ZxYxvJEMIPaEYVC3mOlSA",
+  "refresh_token":"NEW_REFRESH_TOKEN",
   "scope":"read",
   "created_at":1772847413
 }
@@ -126,3 +126,36 @@ The `access_token` should be included in the Authorization header when making re
 Example:
 
 `Authorization: Bearer <ACCESS_TOKEN_VALUE>`
+
+# Refreshing an Access Token
+
+Access tokens expire after the time specified in `expires_in`. To obtain a new access token without requiring the user to reauthorize, use the `refresh_token` returned from the initial token request.
+
+## Example Request
+
+```bash
+curl -X POST https://dmp-pgd.ca/oauth/token \
+  -H "Accept: application/json" \
+  -d "grant_type=refresh_token" \
+  -d "client_id=YOUR_CLIENT_ID" \
+  -d "client_secret=YOUR_CLIENT_SECRET" \
+  -d "refresh_token=YOUR_REFRESH_TOKEN"
+```
+
+## Example Response
+```json
+{
+  "access_token": "NEW_ACCESS_TOKEN",
+  "token_type": "Bearer",
+  "expires_in": 7200,
+  "refresh_token": "NEW_REFRESH_TOKEN",
+  "scope": "read",
+  "created_at": 1772847413
+}
+```
+
+## Notes
+- The `refresh_token` is obtained from the initial token response.
+- A successful request returns a new `access_token`.
+- A new `refresh_token` is also be returned. Clients should replace the stored refresh token with the new value.
+- This request does not require an authorization code or `redirect_uri`.
