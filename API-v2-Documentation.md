@@ -18,7 +18,7 @@ Most endpoints require an OAuth 2.0 access token provided as a Bearer token in t
 
 Example:
 ```bash
-curl -H "Authorization: Bearer ${ACCESS_TOKEN_VALUE}" "https://dmp-pgd.ca/api/v2/plans"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans"
 ```
 (Only the `/api/v2/heartbeat` endpoint does not require authentication.)
 
@@ -48,12 +48,12 @@ Users can generate an access token directly from their DMP Assistant account.
 
 After generating a token, it can be used to authenticate API requests by including it in the Authorization header using the Bearer token format:
 
-`Authorization: Bearer <ACCESS_TOKEN_VALUE>`
+`Authorization: Bearer YOUR_ACCESS_TOKEN`
 
 Example request:
 
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans"
 ```
 
 Note: Regenerating an access token will invalidate any previously issued token associated with the account.
@@ -126,7 +126,7 @@ None
 
 ### Example request
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/me"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/me"
 ```
 
 ### Example value
@@ -164,11 +164,11 @@ A flag titled `complete` can be included as `?complete=true` to form the endpoin
 ### Example requests
 Retrieve all resource owner plans:
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans"
 ```
 Retrieve all resource owner plans, including all questions and answers:
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans?complete=true"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans?complete=true"
 ```
 
 
@@ -232,11 +232,11 @@ This endpoint will also support the `?complete=true` flag, which will return all
 ### Example requests
 Retrieve a plan:
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans/123"
 ```
 Retrieve a plan, including all questions and answers:
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123?complete=true"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans/123?complete=true"
 ```
 
 ### Example value
@@ -475,7 +475,7 @@ This endpoint will need to include an `answers` list that includes the `question
 ### Example requests
 Edit a plan
 ```bash
-curl -X PUT "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/plans/123" \ -d '{
+curl -X PUT "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans/123" \ -d '{
   "answers": [
     { "question_id": 101, "value": "We will store data securely." }
   ]
@@ -508,7 +508,7 @@ None
 
 ### Example request
 ```bash
-curl -H "Authorization: Bearer <ACCESS_TOKEN_VALUE>" "https://dmp-pgd.ca/api/v2/templates"
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/templates"
 ```
 
 ### Example value

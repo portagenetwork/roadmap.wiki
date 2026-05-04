@@ -125,7 +125,7 @@ The `access_token` should be included in the Authorization header when making re
 
 Example:
 
-`Authorization: Bearer <ACCESS_TOKEN_VALUE>`
+`Authorization: Bearer YOUR_ACCESS_TOKEN`
 
 # Refreshing an Access Token
 
