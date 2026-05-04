@@ -69,6 +69,7 @@ Scopes determine which actions the application may perform on behalf of the user
 Scope | Description
 -- | --
 read | Allows the application to fetch the user's DMP metadata and download full PDF copies of their DMPs
+write | Allows the application to create and update DMPs 
 
 ## Authorization Process
 
