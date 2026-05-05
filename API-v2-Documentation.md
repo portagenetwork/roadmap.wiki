@@ -28,9 +28,17 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
    - [Generating a user access token](#generating-a-user-access-token)
    - [Registering a client application in the system](#registering-a-client-application-in-the-system)
 2. [Pagination](#pagination)
-3. [Basic Endpoints](#endpoints)
-4. [Retrieving Plans](#plans)
-5. [Templates](#templates)
+3. [Quick Start](#quick-start)
+4. [Heartbeat](#heartbeat)
+5. [Me](#me)
+6. [Plans](#plans)
+  - [List plans](#plans)
+  - [Get a plan by ID](#get-apiv2plansid)
+  - [Create a plan](#create-a-plan)
+  - [Edit plan answers](#edit-plan-answers)
+7. [Templates](#templates)
+  - [List templates](#templates)
+  - [Get a template by ID](#get-apiv2templatesid)
 
 ## Authentication
 
@@ -64,6 +72,25 @@ Note: Regenerating an access token will invalidate any previously issued token a
 Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who has an account in both systems will be able to pull their resources from DMP Assistant into the third-party application. 
 
 To register a third-party application, a request must be made to the DMP Assistant service team to enable the application from their administrative functions.
+
+## Quick Start
+
+Use the examples below to quickly verify connectivity and authentication.
+
+Check service availability:
+```bash
+curl "https://dmp-pgd.ca/api/v2/heartbeat"
+```
+
+Fetch your profile (requires a valid access token):
+```bash
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/me"
+```
+
+List your accessible plans:
+```bash
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans"
+```
 
 ## Pagination
 The API requests that return lists are paginated. The maximum number of items in a page is 100. Thus, the pagination parameters are the following:
@@ -101,7 +128,7 @@ curl "https://dmp-pgd.ca/api/v2/heartbeat"
   "application": "DMP Assistant",
   "source": "GET /api/v2/heartbeat",
   "time": "2020-02-13T19:47:04-07:00",
-  "caller": "::1",
+  "caller": "YOUR_OAUTH_APP",
   "code": 200,
   "message": "OK",
   "total_items": 0,
@@ -178,7 +205,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
   "application": "DMP Assistant",
   "source": "GET /api/v2/plans",
   "time": "2020-06-11T15:32:04-07:00",
-  "caller": "User/ApiClient name",
+  "caller": "YOUR_OAUTH_APP",
   "code": 200,
   "message": "OK",
   "page": 1,
@@ -245,7 +272,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
   "application": "DMP Assistant",
   "source": "GET /api/v2/plans/123",
   "time": "2020-02-07 14:04:01 UTC",
-  "caller": "User/ApiClient name",
+  "caller": "YOUR_OAUTH_APP",
   "code": 200,
   "message": "OK",
   "total_items": 1,
@@ -467,7 +494,7 @@ If a new DMP was successfully created an HTTP 201 Created is returned:
   "application": "DMP Assistant",
   "source": "POST /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
-  "caller": "Oauth App name",
+  "caller": "YOUR_OAUTH_APP",
   "code": 201, 
   "message": "Created", 
   "items": [{
@@ -482,7 +509,7 @@ If the request’s JSON was not properly formatted or does not contain the minim
   "application": "DMP Assistant",
   "source": "POST /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
-  "caller": "User/ApiClient name",
+  "caller": "YOUR_OAUTH_APP",
   "code": 400,
   "message": "BAD REQUEST", 
   "total_items": 0, 
@@ -533,7 +560,7 @@ curl -X PUT "https://dmp-pgd.ca/api/v2/plans/123" \
 GET /api/v2/templates
 | Method | Path | Description |
 | -------- | ------- | ------- |
-| GET  | /api/v2/templates    | Returns a list of all templates accessible by the  resource owner sorted by organisation. |
+| GET  | /api/v2/templates    | Returns a list of all templates accessible by the resource owner sorted by organisation. |
 
 ### Parameters
 None
@@ -554,7 +581,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/tem
   "application": "DMP Assistant",
   "source": "GET /api/v2/templates",
   "time": "2020-05-13T22:23:29-07:00",
-  "caller": "your User/ApiClient name",
+  "caller": "YOUR_OAUTH_APP",
   "code": 200,
   "message": "OK",
   "page": 1,
@@ -578,7 +605,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/tem
           }
         },
         "template_id": {
-          "type": "dmproadmap",
+          "type": "other",
           "identifier": "437"
         },
         "questions": [
@@ -590,5 +617,82 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/tem
       }
     }
   ]
+}
+```
+
+GET /api/v2/templates/:id
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/templates/:id    | Returns the template with the specified id. |
+
+### Parameters
+None
+
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK |
+| 404  | Not Found |
+
+### Example request
+```bash
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/templates/437"
+```
+
+### Example value (200)
+```JSON
+{
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/templates/437",
+  "time": "2020-05-13T22:23:29-07:00",
+  "caller": "YOUR_OAUTH_APP",
+  "code": 200,
+  "message": "OK",
+  "total_items": 1,
+  "items": [
+    {
+      "dmp_template": {
+        "title": "EF - Biochemistry",
+        "description": "A biochemistry template for the Example Funder",
+        "version": 3,
+        "created": "2018-02-13T07:18:08Z",
+        "modified": "2018-04-18T18:18:36Z",
+        "affiliation": {
+          "name": "Example Funder",
+          "abbreviation": "EF",
+          "affiliation_id": {
+            "type": "ror",
+            "identifier": "https://ror.org/000aaa0000"
+          }
+        },
+        "template_id": {
+          "type": "other",
+          "identifier": "437"
+        },
+        "questions": [
+          {
+            "question_id": 68954,
+            "text": "Which RDC datasets will be used in the research?"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Example value (404)
+```JSON
+{
+  "application": "DMP Assistant",
+  "source": "GET /api/v2/templates/999999",
+  "time": "2025-05-13T22:23:29-07:00",
+  "caller": "YOUR_OAUTH_APP",
+  "code": 404,
+  "message": "NOT FOUND",
+  "total_items": 0,
+  "items": [],
+  "errors": ["Template not found"]
 }
 ```
