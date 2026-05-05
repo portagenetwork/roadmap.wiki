@@ -1,6 +1,6 @@
 # DMP Assistant API - Version 2
 
-This version of the DMP Assistant API allows users to authorize third-party applications to  access the user's resources in DMP Asistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
+This version of the DMP Assistant API allows users to authorize third-party applications to access the user's resources in DMP Assistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
 
 ## Making Requests
 
@@ -27,10 +27,10 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
 1. [Authentication](#authentication)
    - [Generating a user access token](#generating-a-user-access-token)
    - [Registering a client application in the system](#registering-a-client-application-in-the-system)
-2. [Pagination](#Pagination)
-3. [Basic Endpoints](#Endpoints)
+2. [Pagination](#pagination)
+3. [Basic Endpoints](#endpoints)
 4. [Retrieving Plans](#plans)
-5. [Templates](#Templates)
+5. [Templates](#templates)
 
 ## Authentication
 
@@ -66,7 +66,7 @@ Typically, the representatives of a third-party application will approach and as
 To register a third-party application, a request must be made to the DMP Assistant service team to enable the application from their administrative functions.
 
 ## Pagination
-The API requests that return lists are paginated. The maximum number of items in a page is 100. Thus, the pagination parameters are  the following: 
+The API requests that return lists are paginated. The maximum number of items in a page is 100. Thus, the pagination parameters are the following:
 
 | Name   | Description | Example |
 | -------- | ------- | ------- |
@@ -75,12 +75,12 @@ The API requests that return lists are paginated. The maximum number of items in
 
 ## Endpoints
 ### Heartbeat
-This endpoint does not require any authentication to make requests to as its sole  purpose is to confirm to prospective clients that the API is up and running. 
+This endpoint does not require authentication because its sole purpose is to confirm to prospective clients that the API is up and running.
 
 GET /api/v2/heartbeat 
 | Method | Path | Description |
 | -------- | ------- | ------- |
-| GET  | /api/v2/heartbeat    | Returns confirmation that the API is up and  running. |
+| GET  | /api/v2/heartbeat    | Returns confirmation that the API is up and running. |
 
 ### Parameters
 None
@@ -141,11 +141,11 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/me"
 ```
 
 ### Plans
-We have updated the design of the `/api/v2/plans` endpoint, which only supports the Authorization Code Grant (ACG) flow at the time of writing (2025-01-30), so that it is  only the plans that the user has an active role with that are returned.
+The `/api/v2/plans` endpoint currently supports only the Authorization Code Grant (ACG) flow and returns plans where the user has an active role.
  
-However, we are working on a new feature such that a user will have to verify that they  are a member of an organisation (using SSO) before they can switch to the organisation in DMP Assistant. Once this new feature is in place, we can update the `/api/v2/plans` endpoint  so that the plans shared with the user's organisation in DMP Assistant are also returned in  the response.
+We are working on a new feature where users must verify that they are a member of an organisation (using SSO) before switching to that organisation in DMP Assistant. Once this feature is in place, the `/api/v2/plans` endpoint can be updated to include plans shared with the user's organisation in DMP Assistant.
 
-In addition, we will also be developing support for the Client Credentials (CC) flow in the  v2 API. That flow will be for organisational admins (whereas the ACG flow is for  standard users) and so we will ensure that org-admins will be able to retrieve their own  plans (i.e. plans they have an active role with) as well as the plans of their organisation in DMP Assistant. 
+In addition, we will be developing support for the Client Credentials (CC) flow in the v2 API. That flow will be for organisational admins (whereas the ACG flow is for standard users), so org-admins will be able to retrieve their own plans (that is, plans where they have an active role) as well as their organisation's plans in DMP Assistant.
 
 
 GET /api/v2/plans
@@ -154,7 +154,7 @@ GET /api/v2/plans
 | GET  | /api/v2/plans    | Returns the plans that the resource owner has access to. |
 
 ### Parameters
-A flag titled `complete` can be included as `?complete=true` to form the endpoint `/api/v2/plans?complete=true`. This returns all questions and answers of all plans. It defaults to false and thereby is compliant with the RDA metadata standard, but can be  passed in with a value of true to include the questions and answers of the plan.
+A flag titled `complete` can be included as `?complete=true` to form the endpoint `/api/v2/plans?complete=true`. This returns all questions and answers for all plans. It defaults to false and is therefore compliant with the RDA metadata standard, but can be passed with a value of true to include plan questions and answers.
 
 ### Responses
 | Code | Description |
@@ -188,7 +188,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
   "items": [
     {
       "dmp": {
-        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-CommonStandard/tree/master/examples/JSON/JSON-schema/1.0",
+        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSON-schema/1.0",
         "title": "USGS CDR/ECV DMP",
         "language": "eng",
         "created": "2013-01-07T19:06:11Z",
@@ -252,7 +252,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
   "items": [
     {
       "dmp": {
-        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common Standard/tree/master/examples/JSON/JSSON-schema/1.0",
+        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSON-schema/1.0",
         "title": "Examination of some interesting topics in biochemistry",
         "language": "eng",
         "created": "2019-08-19T15:45:07Z",
@@ -473,7 +473,7 @@ If a new DMP was successfully created an HTTP 201 Created is returned:
   "items": [{
     "dmp": "<< See an example of the full DMP JSON below in the 'Retrieve a Plan' section >>"
   }],
-  "errors": [],
+  "errors": []
 }
 ```
 If the request’s JSON was not properly formatted or does not contain the minimum amount of information to create a new DMP then an HTTP 400 Bad Request will be returned along with the following JSON body:
@@ -509,7 +509,10 @@ This endpoint will need to include an `answers` list that includes the `question
 ### Example requests
 Edit a plan
 ```bash
-curl -X PUT "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/plans/123" \ -d '{
+curl -X PUT "https://dmp-pgd.ca/api/v2/plans/123" \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
   "answers": [
     { "question_id": 101, "value": "We will store data securely." }
   ]
@@ -582,7 +585,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/tem
           {
             "question_id": 68954,
             "text": "Which RDC datasets will be used in the research?"
-          },
+          }
            ]
       }
     }
