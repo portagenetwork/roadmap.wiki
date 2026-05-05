@@ -32,13 +32,13 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://dmp-pgd.ca/api/v2/pla
 4. [Heartbeat](#heartbeat)
 5. [Me](#me)
 6. [Plans](#plans)
-  - [List plans](#plans)
-  - [Get a plan by ID](#get-apiv2plansid)
-  - [Create a plan](#create-a-plan)
-  - [Edit plan answers](#edit-plan-answers)
+   - [List plans](#plans)
+   - [Get a plan by ID](#get-apiv2plansid)
+   - [Create a plan](#create-a-plan)
+   - [Edit plan answers](#edit-plan-answers)
 7. [Templates](#templates)
-  - [List templates](#templates)
-  - [Get a template by ID](#get-apiv2templatesid)
+   - [List templates](#templates)
+   - [Get a template by ID](#get-apiv2templatesid)
 
 ## Authentication
 
